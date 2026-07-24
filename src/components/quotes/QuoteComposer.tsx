@@ -80,6 +80,13 @@ export default function QuoteComposer({
   const [text, setText] = useState('');
   const [phase, setPhase] = useState<'idle' | 'thinking' | 'ready'>('idle');
   const [parsed, setParsed] = useState<BriefParse | null>(null);
+  // structured key details — auto-filled from the brief, operator-correctable
+  const [fields, setFields] = useState({ customer: '', from: '', to: '', cargo: '', weightT: '', pickup: '', ref: '', notes: '' });
+  const dirtyRef = useRef<Set<string>>(new Set());
+  const setField = (k: keyof typeof fields, v: string) => {
+    dirtyRef.current.add(k);
+    setFields((f) => ({ ...f, [k]: v }));
+  };
   const [suggestion, setSuggestion] = useState<PriceSuggestion | null>(null);
   const [price, setPrice] = useState(0);
   const [whyOpen, setWhyOpen] = useState(false);
@@ -97,7 +104,11 @@ export default function QuoteComposer({
       setSending(false);
       setWhyOpen(false);
       setMessageTouched(false);
-      if (!initialText) { setPhase('idle'); setParsed(null); setSuggestion(null); }
+      if (!initialText) {
+        setPhase('idle'); setParsed(null); setSuggestion(null);
+        setFields({ customer: '', from: '', to: '', cargo: '', weightT: '', pickup: '', ref: '', notes: '' });
+        dirtyRef.current = new Set();
+      }
     }
   }, [open, initialText]);
 
@@ -114,6 +125,19 @@ export default function QuoteComposer({
         setParsed(p);
         const s = p?.from && p?.to ? suggestPrice({ from: p.from, to: p.to }, p.cargo) : null;
         setSuggestion(s);
+        if (p) {
+          const dirty = dirtyRef.current;
+          setFields((f) => ({
+            customer: dirty.has('customer') ? f.customer : p.customer ?? f.customer,
+            from: dirty.has('from') ? f.from : p.from ?? '',
+            to: dirty.has('to') ? f.to : p.to ?? '',
+            cargo: dirty.has('cargo') ? f.cargo : p.cargo ?? '',
+            weightT: dirty.has('weightT') ? f.weightT : p.weightT ? String(p.weightT) : f.weightT,
+            pickup: dirty.has('pickup') ? f.pickup : p.day ? DAY_DATES[p.day.toLowerCase()] ?? p.day : f.pickup,
+            ref: f.ref,
+            notes: f.notes,
+          }));
+        }
         setPhase(p ? 'ready' : 'idle');
       }, 400);
     }, 250);
@@ -164,7 +188,13 @@ export default function QuoteComposer({
   const markerPct = Math.min(100, Math.max(0, ((price - bandMin) / (bandMax - bandMin)) * 100));
   const avgPct = Math.min(100, Math.max(0, ((avg - bandMin) / (bandMax - bandMin)) * 100));
 
-  const canSend = phase === 'ready' && parsed?.from && parsed?.to && guardrail.verdict !== 'block';
+  const missing: string[] = [];
+  if (!fields.customer.trim()) missing.push('customer');
+  if (!fields.from.trim() || !fields.to.trim()) missing.push('lane');
+  if (!fields.cargo.trim()) missing.push('cargo');
+  if (!(Number(fields.weightT) > 0)) missing.push('weight');
+  if (!fields.pickup.trim()) missing.push('pickup date');
+  const canSend = phase === 'ready' && missing.length === 0 && guardrail.verdict !== 'block';
 
   const commit = (send: boolean) => {
     if (!parsed || !canSend) return;
@@ -174,9 +204,11 @@ export default function QuoteComposer({
     };
     const quote = addQuoteFromIntent(
       {
-        from: parsed.from, to: parsed.to, weightT: parsed.weightT,
-        customer: parsed.customer, cargo: parsed.cargo,
-        pickupDate: parsed.day ? pickupLabel : undefined,
+        from: fields.from.trim(), to: fields.to.trim(), weightT: Number(fields.weightT),
+        customer: fields.customer.trim(), cargo: fields.cargo.trim(),
+        pickupDate: fields.pickup.trim(),
+        customerRef: fields.ref.trim() || undefined,
+        notes: fields.notes.trim() || undefined,
       },
       adjusted,
     );
@@ -273,6 +305,48 @@ export default function QuoteComposer({
                     </div>
                   )}
                 </div>
+
+                {phase === 'ready' && (
+                  <div className="mt-4 rounded-card border border-line-hairline bg-surface-1 p-3">
+                    <div className="mb-2 flex items-center justify-between">
+                      <span className="text-micro uppercase text-text-3">Key details — confirm before sending</span>
+                      {missing.length > 0 && (
+                        <span className="text-[10px] text-warn">missing: {missing.join(', ')}</span>
+                      )}
+                    </div>
+                    <div className="grid grid-cols-2 gap-2">
+                      {([
+                        ['customer', 'Customer', 'e.g. Bidco Africa'],
+                        ['pickup', 'Pickup date', 'e.g. Thu 16 May'],
+                        ['from', 'From', 'Nairobi'],
+                        ['to', 'To', 'Kampala'],
+                        ['cargo', 'Cargo', 'e.g. Edible oils'],
+                        ['weightT', 'Weight (t)', '12'],
+                        ['ref', 'Customer ref / PO (optional)', 'e.g. BID-8842'],
+                        ['notes', 'Notes (optional)', 'dock instructions…'],
+                      ] as const).map(([k, label, ph]) => {
+                        const empty = k !== 'ref' && k !== 'notes' && !fields[k].trim();
+                        return (
+                          <label key={k} className="block">
+                            <span className={cn('mb-0.5 block text-[10px] uppercase tracking-wide', empty ? 'text-warn' : 'text-text-3')}>{label}</span>
+                            <input
+                              value={fields[k]}
+                              onChange={(e) => setField(k, e.target.value)}
+                              placeholder={ph}
+                              inputMode={k === 'weightT' ? 'decimal' : undefined}
+                              list={k === 'customer' ? 'composer-customers' : undefined}
+                              className={cn(
+                                'w-full rounded-chip border bg-surface-2/60 px-2.5 py-1.5 text-small text-text-1 outline-none transition-colors placeholder:text-text-3 focus:border-teal/50',
+                                empty ? 'border-warn/50' : 'border-line-hairline',
+                              )}
+                            />
+                          </label>
+                        );
+                      })}
+                    </div>
+                    <datalist id="composer-customers">{customers.map((c) => <option key={c.id} value={c.name} />)}</datalist>
+                  </div>
+                )}
 
                 {lowMemory && suggestion && (
                   <motion.div
