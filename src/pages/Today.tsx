@@ -41,25 +41,32 @@ interface Stat {
   to?: string;
 }
 
+const STAT_ACCENT: Record<NonNullable<Stat['delta']>['tone'] | 'none', string> = {
+  ok: 'bg-ok', danger: 'bg-danger', warn: 'bg-warn', teal: 'bg-teal', none: 'bg-line-strong',
+};
+
 function StatTile({ stat, index }: { stat: Stat; index: number }) {
   const navigate = useNavigate();
+  const tone = stat.delta?.tone ?? 'none';
   return (
     <motion.button
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.3 + index * 0.08, duration: 0.4, ease: EASE }}
       onClick={() => stat.to && navigate(stat.to)}
-      className="relative rounded-card border border-line-hairline bg-surface-1 p-5 text-left transition-colors duration-150 hover:border-line-strong"
+      className="group relative overflow-hidden rounded-card border border-line-strong bg-surface-2/70 p-5 text-left shadow-card transition-all duration-150 hover:-translate-y-0.5 hover:border-ember/40"
     >
-      <div className="text-micro uppercase text-text-3">{stat.label}</div>
-      <div className={cn('mt-1.5 font-mono text-data-lg', stat.delta?.tone === 'danger' ? 'text-danger' : 'text-text-1')}>
+      {/* accent bar — tone of the delta, ember fallback */}
+      <span className={cn('absolute inset-x-0 top-0 h-[3px]', tone === 'none' ? 'bg-ember/70' : STAT_ACCENT[tone])} />
+      <div className="mt-1 text-micro uppercase tracking-[0.12em] text-text-3">{stat.label}</div>
+      <div className={cn('mt-2 font-mono text-[30px] font-semibold leading-none tracking-tight', stat.delta?.tone === 'danger' ? 'text-danger' : 'text-text-1')}>
         <Tick value={stat.value} format={stat.format} />
       </div>
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.8 }}
-        className="mt-1.5 flex items-center gap-2"
+        className="mt-2.5 flex items-center gap-2"
       >
         {stat.delta && (
           <span
@@ -488,8 +495,9 @@ export default function Today() {
                       initial={{ opacity: 0, y: 16 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.5 + (ci + i) * 0.06, duration: 0.4, ease: EASE }}
+                      className="h-[152px]"
                     >
-                      <MovementCard movement={m} />
+                      <MovementCard movement={m} className="h-full overflow-hidden" />
                     </motion.div>
                   ))}
                 </div>
