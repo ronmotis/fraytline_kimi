@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, Sparkles } from 'lucide-react';
 import { useStore, useActiveTenant } from '@/store';
 import FleetTimeline from '@/components/dispatch/FleetTimeline';
+import FleetBoard from '@/components/dispatch/FleetBoard';
 import AssignBoard from '@/components/dispatch/AssignBoard';
 import SuggestionStack from '@/components/dispatch/SuggestionStack';
 import DriverManifest from '@/components/dispatch/DriverManifest';
@@ -20,6 +21,7 @@ export default function Dispatch() {
   const fleet = useStore((s) => s.fleet.filter((v) => v.tenantId === s.activeTenantId));
   const [manifestView, setManifestView] = useState(location.hash === '#manifest');
   const [suggestionsOpen, setSuggestionsOpen] = useState(false);
+  const [view, setView] = useState<'board' | 'fleet'>('board');
 
   const preselect = (location.state as { assign?: string } | null)?.assign;
 
@@ -93,6 +95,20 @@ export default function Dispatch() {
           </p>
         </div>
         <div className="flex items-center gap-2">
+          <div className="flex rounded-chip border border-line-hairline p-0.5">
+            {(['board', 'fleet'] as const).map((v) => (
+              <button
+                key={v}
+                onClick={() => setView(v)}
+                className={cn(
+                  'rounded px-2.5 py-1 text-micro uppercase transition-colors',
+                  view === v ? 'bg-surface-3 text-text-1' : 'text-text-3 hover:text-text-2',
+                )}
+              >
+                {v === 'board' ? 'Board' : 'Fleet'}
+              </button>
+            ))}
+          </div>
           {/* week strip */}
           <div className="hidden items-center gap-1 lg:flex">
             {WEEK_DAYS.map((d, i) => (
@@ -140,6 +156,10 @@ export default function Dispatch() {
         </motion.section>
       )}
 
+      {view === 'fleet' ? (
+        <FleetBoard />
+      ) : (
+        <>
       {/* fleet timeline */}
       <FleetTimeline proposed={proposed} />
 
@@ -149,8 +169,10 @@ export default function Dispatch() {
         canDrag={role === 'Dispatcher'}
         onOpenManifest={() => setManifestView(true)}
       />
+        </>
+      )}
 
-      {role !== 'Dispatcher' && (
+      {view === 'board' && role !== 'Dispatcher' && (
         <div className="mt-4 rounded-card border border-line-hairline bg-surface-1 p-3 text-center text-caption text-text-3">
           Board is read-mostly as {role} — switch <span className="text-teal">View as: Dispatcher</span> to drag-assign, or approve a Conductor suggestion above.
         </div>
