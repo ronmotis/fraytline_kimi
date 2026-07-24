@@ -21,7 +21,7 @@ export default function MovementCard({
     <button
       onClick={() => navigate(`/movements/${movement.id}`)}
       className={cn(
-        'block w-full rounded-card border border-line-hairline bg-surface-1 p-4 text-left',
+        'flex w-full flex-col rounded-card border border-line-hairline bg-surface-1 p-4 text-left',
         'transition-all duration-150 hover:-translate-y-0.5 hover:border-line-strong',
         className,
       )}
@@ -39,7 +39,7 @@ export default function MovementCard({
       <div className="mt-1 truncate text-caption text-text-2">
         {movement.customer} · {movement.cargo}
       </div>
-      <div className="mt-2.5 flex items-center justify-between gap-2">
+      <div className="mt-auto flex items-center justify-between gap-2 pt-2.5">
         <span className="font-mono text-data text-text-3">
           {movement.nextMilestone ?? '—'}
           {movement.nextMilestoneInH !== undefined && (
@@ -51,9 +51,9 @@ export default function MovementCard({
         )}
       </div>
       {movement.exceptionNote && (
-        <div className="mt-2 flex items-center gap-1.5 text-caption text-danger">
-          <span className="h-1.5 w-1.5 rounded-full bg-danger animate-pulse-dot" />
-          {movement.exceptionNote}
+        <div className="mt-2 flex items-center gap-1.5 truncate text-caption text-danger">
+          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-danger animate-pulse-dot" />
+          <span className="truncate">{movement.exceptionNote}</span>
         </div>
       )}
       {memoryFactId && <div className="mt-2"><MemoryChip factId={memoryFactId} /></div>}
