@@ -137,7 +137,7 @@ const canAssign = useStore((s) => s.can('assign'));
             {/* eyebrow micro */}
             <div className="text-micro uppercase text-text-3">
               Movement · {movement.id} · {movement.customer}
-              {movement.id === 'MR-2481' ? ' · REF BID-8842' : ''}
+              {movement.reference ? ` · REF ${movement.reference}` : ''}
             </div>
 
             {/* display route — char-level reveal, 16ms/char */}
