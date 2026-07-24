@@ -62,12 +62,19 @@ export interface Party {
   detail?: string;
 }
 
+export type PaymentMethod = 'bank' | 'mobile-money' | 'cash' | 'cheque';
+
 export interface MoneyEvent {
   id: string;
   label: string;
   value: Money;
   status: 'pending' | 'done';
-  kind: 'advance' | 'settlement' | 'fx' | 'tax' | 'invoice';
+  kind: 'advance' | 'settlement' | 'fx' | 'tax' | 'invoice' | 'payment';
+  /** payments only — Fraytline is a system of record; funds move outside */
+  method?: PaymentMethod;
+  reference?: string;
+  recordedBy?: string;
+  at?: string;
 }
 
 export interface Movement {
@@ -96,6 +103,7 @@ export interface Movement {
   exceptionNote?: string;
   flags: string[]; // jurisdiction chips e.g. ['KE','UG','RW']
   quoteId?: string;
+  reference?: string; // customer PO / external reference
   pickupIn?: string; // human countdown label e.g. '26h'
 }
 
@@ -135,6 +143,8 @@ export interface Quote {
   memoryFactId?: string;
   winProbability: number;
   pickupDate?: string;
+  customerRef?: string;
+  notes?: string;
   createdBy: 'conductor' | 'user';
 }
 
@@ -151,6 +161,12 @@ export interface FleetUnit {
   /** position on the tenant map viewBox (1200x900) */
   coords: [number, number];
   heading?: number; // degrees
+  /** fleet-management meta — multinational tenants track branch & border compliance;
+      local tenants track roadworthy + service; cost per km in home currency */
+  branch?: string;
+  weekUtilPct?: number;
+  costPerKm?: Money;
+  compliance?: { name: string; status: 'ok' | 'due' | 'expired'; detail: string }[];
 }
 
 export interface Driver {
