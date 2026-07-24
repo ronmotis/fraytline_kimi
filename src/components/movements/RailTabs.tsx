@@ -4,16 +4,17 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
-  AlertTriangle, CheckCircle2, ChevronRight, Coins, Fuel,
+  AlertTriangle, Banknote, CheckCircle2, ChevronRight, Coins, Fuel,
   Landmark, MessageSquare, Percent, Plus, Receipt, Scale,
 } from 'lucide-react';
-import { useStore, useActiveTenant, fmtMoney } from '@/store';
+import { useStore, useActiveTenant, fmtMoney, paidTotal } from '@/store';
 import type { ApprovalAction, MoneyEvent, Movement, Party } from '@/store';
 import DocChip from '@/components/DocChip';
 import MemoryChip from '@/components/MemoryChip';
 import ApprovalCard from '@/components/ApprovalCard';
 import ConfidenceRing from '@/components/ConfidenceRing';
 import { corridorCurrencies, FX_RATES } from './geo';
+import RecordPaymentModal from './RecordPaymentModal';
 import type { DocDrawerTarget } from './DocDrawer';
 import { cn } from '@/lib/utils';
 
@@ -35,6 +36,7 @@ const KIND_ICON: Record<MoneyEvent['kind'], typeof Coins> = {
   fx: Scale,
   tax: Percent,
   invoice: Receipt,
+  payment: Banknote,
 };
 
 const ROLE_LABEL: Record<Party['role'], string> = {
@@ -234,7 +236,9 @@ function DocsTab({
 function MoneyTab({ movement }: { movement: Movement }) {
   const checkPolicy = useStore((s) => s.checkPolicy);
   const pushToast = useStore((s) => s.pushToast);
+  const canSettle = useStore((s) => s.can('settle'));
   const customers = useStore((s) => s.customers);
+  const [payOpen, setPayOpen] = useState(false);
   const laneFact = useStore((s) =>
     s.memoryFacts.find(
       (f) =>
@@ -251,6 +255,8 @@ function MoneyTab({ movement }: { movement: Movement }) {
   const costAmt = movement.cost?.amount ?? 0;
   const marginAmt = movement.margin?.amount ?? movement.price.amount - costAmt;
   const priceAmt = movement.price.amount;
+  const paidAmt = paidTotal(movement);
+  const outstanding = Math.max(0, priceAmt - paidAmt);
 
   const approveAdvance = (ev: MoneyEvent) => {
     const usd = ev.value.currency === 'USD' ? ev.value.amount : Math.round(ev.value.amount / 130);
@@ -284,6 +290,42 @@ function MoneyTab({ movement }: { movement: Movement }) {
         ) : null}
       </div>
 
+      {/* payments received — system of record */}
+      <div className="rounded-card border border-line-hairline bg-surface-2/50 p-3">
+        <div className="flex items-center justify-between gap-2">
+          <div>
+            <div className="text-micro uppercase text-text-3">Received</div>
+            <div className="mt-0.5 font-mono text-data text-ok">{fmtMoney({ amount: paidAmt, currency: movement.price.currency })}</div>
+          </div>
+          <div className="text-right">
+            <div className="text-micro uppercase text-text-3">Outstanding</div>
+            <div className={cn('mt-0.5 font-mono text-data', outstanding > 0 ? 'text-ember' : 'text-ok')}>
+              {fmtMoney({ amount: outstanding, currency: movement.price.currency })}
+            </div>
+          </div>
+          <button
+            onClick={() => setPayOpen(true)}
+            disabled={!canSettle}
+            title={canSettle ? 'Log a payment that happened outside Fraytline' : 'Recording payments needs an Owner or Finance sign-in'}
+            className="flex items-center gap-1.5 rounded-chip bg-ember px-2.5 py-1.5 text-caption font-medium text-canvas transition-colors hover:bg-ember-hi disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <Banknote className="h-3.5 w-3.5" /> Record payment
+          </button>
+        </div>
+        {/* progress — paid share of the invoice */}
+        <div className="mt-2 h-1 overflow-hidden rounded-full bg-surface-3">
+          <motion.div
+            initial={{ width: 0 }}
+            animate={{ width: `${Math.min(100, priceAmt > 0 ? (paidAmt / priceAmt) * 100 : 0)}%` }}
+            transition={{ duration: 0.5, ease: EASE }}
+            className="h-full bg-ok"
+          />
+        </div>
+        {!canSettle && (
+          <div className="mt-1.5 text-[10px] text-text-3">Owner / Finance record payments · ledger only, no funds move here</div>
+        )}
+      </div>
+
       {/* money events timeline */}
       <div className="space-y-1.5">
         {movement.moneyEvents.map((ev, i) => {
@@ -299,8 +341,14 @@ function MoneyTab({ movement }: { movement: Movement }) {
             >
               <Icon className={cn('h-3.5 w-3.5 shrink-0', isPaid ? 'text-ok' : 'text-warn')} />
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-small text-text-1">{ev.label}</span>
-                <span className="text-caption text-text-3">{ev.kind}</span>
+                <span className="block truncate text-small text-text-1">
+                  {ev.kind === 'payment' && ev.method ? `Payment · ${ev.method.replace('-', ' ')}` : ev.label}
+                </span>
+                <span className="text-caption text-text-3">
+                  {ev.kind === 'payment'
+                    ? `${ev.reference ? `ref ${ev.reference} · ` : ''}recorded by ${ev.recordedBy ?? '—'}${ev.at ? ` · ${ev.at}` : ''}`
+                    : ev.kind}
+                </span>
               </span>
               <span className="font-mono text-data text-text-1">{fmtMoney(ev.value)}</span>
               {isPaid ? (
@@ -390,6 +438,8 @@ function MoneyTab({ movement }: { movement: Movement }) {
           ))}
         </div>
       )}
+
+      {payOpen && <RecordPaymentModal movement={movement} outstanding={outstanding} onClose={() => setPayOpen(false)} />}
     </div>
   );
 }
