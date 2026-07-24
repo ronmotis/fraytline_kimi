@@ -51,14 +51,68 @@ export const customers: Customer[] = [
 ];
 
 export const fleet: FleetUnit[] = [
-  { id: 'v-kdj482t', tenantId: 'meridian', plate: 'KDJ 482T', model: 'Volvo FH', status: 'en-route', location: 'Malaba border', driverId: 'd-joseph', coords: [575, 385], heading: 205 },
-  { id: 'v-kdl117c', tenantId: 'meridian', plate: 'KDL 117C', model: 'Scania R450', status: 'available', location: 'Nairobi yard', availableAt: 'Thu', driverId: 'd-mwangi', coords: [662, 442], heading: 90 },
-  { id: 'v-kdm930b', tenantId: 'meridian', plate: 'KDM 930B', model: 'Volvo FM', status: 'service-due', location: 'Nairobi depot', serviceDueDays: 5, coords: [640, 448], heading: 90 },
-  { id: 'v-kbz214f', tenantId: 'meridian', plate: 'KBZ 214F', model: 'Mercedes Actros', status: 'yard', location: 'Mombasa yard', driverId: 'd-barasa', coords: [850, 540], heading: 270 },
-  { id: 'v-gh4521', tenantId: 'savannah', plate: 'GH 4521-24', model: 'Volvo FL', status: 'en-route', location: 'Nkawkaw bypass', driverId: 'd-yaw', coords: [492, 585], heading: 320 },
-  { id: 'v-gw8832', tenantId: 'savannah', plate: 'GW 8832-23', model: 'MAN TGM', status: 'yard', location: 'Tema yard', coords: [560, 700], heading: 0 },
-  { id: 'v-ge2210', tenantId: 'savannah', plate: 'GE 2210-22', model: 'DAF LF', status: 'available', location: 'Accra depot', driverId: 'd-kofi', coords: [505, 688], heading: 0 },
-  { id: 'v-gr5566', tenantId: 'savannah', plate: 'GR 5566-24', model: 'Isuzu FVR', status: 'service-due', location: 'Accra workshop', serviceDueDays: 2, coords: [520, 700], heading: 0 },
+  {
+    id: 'v-kdj482t', tenantId: 'meridian', plate: 'KDJ 482T', model: 'Volvo FH', status: 'en-route', location: 'Malaba border', driverId: 'd-joseph', coords: [575, 385], heading: 205,
+    branch: 'Kampala', weekUtilPct: 62, costPerKm: { amount: 0.86, currency: 'USD' },
+    compliance: [
+      { name: 'COMESA yellow card', status: 'ok', detail: 'valid to Dec' },
+      { name: 'Insurance', status: 'ok', detail: 'Jubilee · valid' },
+      { name: 'EAC permit', status: 'due', detail: 'renews in 21d' },
+    ],
+  },
+  {
+    id: 'v-kdl117c', tenantId: 'meridian', plate: 'KDL 117C', model: 'Scania R450', status: 'available', location: 'Nairobi yard', availableAt: 'Thu', driverId: 'd-mwangi', coords: [662, 442], heading: 90,
+    branch: 'Nairobi HQ', weekUtilPct: 34, costPerKm: { amount: 0.92, currency: 'USD' },
+    compliance: [
+      { name: 'COMESA yellow card', status: 'ok', detail: 'valid to Nov' },
+      { name: 'Insurance', status: 'ok', detail: 'valid' },
+    ],
+  },
+  {
+    id: 'v-kdm930b', tenantId: 'meridian', plate: 'KDM 930B', model: 'Volvo FM', status: 'service-due', location: 'Nairobi depot', serviceDueDays: 5, coords: [640, 448], heading: 90,
+    branch: 'Nairobi HQ', weekUtilPct: 10, costPerKm: { amount: 0.84, currency: 'USD' },
+    compliance: [
+      { name: 'COMESA yellow card', status: 'ok', detail: 'valid to Oct' },
+      { name: 'Inspection', status: 'due', detail: 'service in 5d' },
+    ],
+  },
+  {
+    id: 'v-kbz214f', tenantId: 'meridian', plate: 'KBZ 214F', model: 'Mercedes Actros', status: 'yard', location: 'Mombasa yard', driverId: 'd-barasa', coords: [850, 540], heading: 270,
+    branch: 'Mombasa', weekUtilPct: 22, costPerKm: { amount: 0.88, currency: 'USD' },
+    compliance: [
+      { name: 'COMESA yellow card', status: 'expired', detail: 'expired · port runs only' },
+      { name: 'Insurance', status: 'ok', detail: 'valid' },
+    ],
+  },
+  {
+    id: 'v-gh4521', tenantId: 'savannah', plate: 'GH 4521-24', model: 'Volvo FL', status: 'en-route', location: 'Nkawkaw bypass', driverId: 'd-yaw', coords: [492, 585], heading: 320,
+    branch: 'Accra', weekUtilPct: 62, costPerKm: { amount: 3.4, currency: 'GHS' },
+    compliance: [
+      { name: 'Roadworthy cert', status: 'ok', detail: 'valid to Jan' },
+      { name: 'ECOWAS brown card', status: 'ok', detail: 'valid' },
+    ],
+  },
+  {
+    id: 'v-gw8832', tenantId: 'savannah', plate: 'GW 8832-23', model: 'MAN TGM', status: 'yard', location: 'Tema yard', coords: [560, 700], heading: 0,
+    branch: 'Tema', weekUtilPct: 22, costPerKm: { amount: 3.1, currency: 'GHS' },
+    compliance: [
+      { name: 'Roadworthy cert', status: 'ok', detail: 'valid to Mar' },
+    ],
+  },
+  {
+    id: 'v-ge2210', tenantId: 'savannah', plate: 'GE 2210-22', model: 'DAF LF', status: 'available', location: 'Accra depot', driverId: 'd-kofi', coords: [505, 688], heading: 0,
+    branch: 'Accra', weekUtilPct: 34, costPerKm: { amount: 2.9, currency: 'GHS' },
+    compliance: [
+      { name: 'Roadworthy cert', status: 'ok', detail: 'valid to Aug' },
+    ],
+  },
+  {
+    id: 'v-gr5566', tenantId: 'savannah', plate: 'GR 5566-24', model: 'Isuzu FVR', status: 'service-due', location: 'Accra workshop', serviceDueDays: 2, coords: [520, 700], heading: 0,
+    branch: 'Accra', weekUtilPct: 10, costPerKm: { amount: 3.2, currency: 'GHS' },
+    compliance: [
+      { name: 'Roadworthy cert', status: 'due', detail: 'expires in 2d' },
+    ],
+  },
 ];
 
 export const drivers: Driver[] = [
@@ -127,6 +181,7 @@ export const movements: Movement[] = [
     driverName: 'Joseph Kiprop',
     exceptionNote: 'EAC transit bond expires in 36h',
     flags: ['KE', 'UG', 'RW'],
+    reference: 'BID-8842',
   },
   {
     id: 'MR-2479',
