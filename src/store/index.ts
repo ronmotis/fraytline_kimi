@@ -4,9 +4,9 @@ import { create } from 'zustand';
 import { useShallow } from 'zustand/react/shallow';
 import type {
   ApprovalAction, AutonomyLevel, Currency, DockMessage, Driver, ExchangeCapacity,
-  ExchangeLoad, FleetUnit, IntentResult, LedgerEntry, MemoryFact, Money, Movement,
+  ExchangeLoad, FleetUnit, IntentResult, LedgerEntry, MemoryFact, Money, MoneyEvent, Movement,
   Person, Policy, PolicyCheck, PriceSuggestion, FitResult, Quote, Role, Tenant, Toast,
-  Customer, FactKind, Capability, Inquiry,
+  Customer, FactKind, Capability, Inquiry, PaymentMethod,
 } from './types';
 import * as seed from './seed';
 
@@ -25,6 +25,23 @@ const CURRENCY_SYMBOL: Record<Currency, string> = {
 
 export const fmtMoney = (m: Money) =>
   `${CURRENCY_SYMBOL[m.currency]}${m.amount.toLocaleString('en-US')}`;
+
+export const PAYMENT_METHOD_LABEL: Record<PaymentMethod, string> = {
+  bank: 'Bank transfer',
+  'mobile-money': 'Mobile money',
+  cash: 'Cash',
+  cheque: 'Cheque',
+};
+
+/**
+ * Total of recorded payment observations against a movement, in the movement's own
+ * currency only — original-currency truth: never sum across currencies silently.
+ * Fraytline records observations of money that moved outside; it moves no funds.
+ */
+export const paidTotal = (m: Movement) =>
+  m.moneyEvents
+    .filter((e) => e.kind === 'payment' && e.status === 'done' && e.value.currency === m.price.currency)
+    .reduce((a, e) => a + e.value.amount, 0);
 
 export const ownerName = (tenantId: string) => (tenantId === 'savannah' ? 'Kwabena' : 'Wanjiru');
 
@@ -132,7 +149,7 @@ export interface StoreState {
   parseIntent: (text: string) => IntentResult;
 
   // mutations page agents use
-  addQuoteFromIntent: (draft: { from: string; to: string; weightT: number; customer?: string; cargo: string; pickupDate?: string }, suggestion: PriceSuggestion | null) => Quote;
+  addQuoteFromIntent: (draft: { from: string; to: string; weightT: number; customer?: string; cargo: string; pickupDate?: string; customerRef?: string; notes?: string }, suggestion: PriceSuggestion | null) => Quote;
   convertQuoteToMovement: (quoteId: string) => Movement | undefined;
   addInquiry: (input: { customer: string; from: string; to: string; cargo: string; weightT: number; channel: Inquiry['channel']; note?: string }) => Inquiry;
   closeInquiry: (inquiryId: string) => void;
@@ -141,6 +158,9 @@ export interface StoreState {
   markQuoteLost: (quoteId: string, reason: string) => void;
   assignDriver: (movementId: string, vehicleId: string) => void;
   startTrip: (movementId: string) => void;
+  recordPayment: (movementId: string, input: { amount: number; currency: Currency; method: PaymentMethod; reference?: string }) => void;
+  scheduleService: (fleetId: string) => void;
+  completeService: (fleetId: string) => void;
   sendQuote: (quoteId: string) => void;
   postCapacity: (input: { from: string; to: string; date: string; vehiclePlate: string }) => ExchangeCapacity;
   placeBid: (loadId: string, amount: number) => PolicyCheck;
@@ -629,6 +649,7 @@ const baseStore = create<StoreState>()((set, get) => {
         confidence: suggestion?.confidence ?? 30, memoryFactId: suggestion?.factId,
         winProbability: suggestion && suggestion.confidence > 60 ? 68 : 40,
         pickupDate: draft.pickupDate, createdBy: 'conductor',
+        customerRef: draft.customerRef, notes: draft.notes,
         lastActivity: 'drafted by Conductor just now',
       };
       set((st) => ({ quotes: [quote, ...st.quotes] }));
@@ -785,6 +806,74 @@ const baseStore = create<StoreState>()((set, get) => {
         verdict: 'approved', verdictLabel: `assigned by ${ownerName(movement.tenantId)}`, reversible: false,
         reasoning: [`${vehicle.model} compatible with ${movement.weightT}t ${movement.cargo}`, 'Hours-of-service clear'],
       }, { title: `${vehicle.plate} → ${movementId}`, tone: 'ok' });
+    },
+
+    recordPayment: (movementId, input) => {
+      const s = get();
+      const movement = s.movements.find((m) => m.id === movementId);
+      if (!movement || !(input.amount > 0)) return;
+      const event: MoneyEvent = {
+        id: uid('pay'),
+        label: `Payment observed · ${PAYMENT_METHOD_LABEL[input.method]}`,
+        value: { amount: input.amount, currency: input.currency },
+        status: 'done',
+        kind: 'payment',
+        method: input.method,
+        reference: input.reference,
+        recordedBy: ownerName(movement.tenantId),
+        at: nowTime(),
+      };
+      // original-currency truth: an observation in another currency never settles the balance
+      const paid = paidTotal(movement) + (input.currency === movement.price.currency ? input.amount : 0);
+      const settles = paid >= movement.price.amount && movement.status === 'Delivered';
+      set((st) => ({
+        movements: st.movements.map((m) =>
+          m.id === movementId
+            ? { ...m, moneyEvents: [...m.moneyEvents, event], status: settles ? 'Settled' : m.status }
+            : m,
+        ),
+      }));
+      writeLedger({
+        tenantId: movement.tenantId, actor: 'user', actorName: ownerName(movement.tenantId),
+        action: `Payment observed on ${movementId} · ${fmtMoney(event.value)} via ${PAYMENT_METHOD_LABEL[input.method]}${input.reference ? ` · ref ${input.reference}` : ''}`,
+        verdict: 'approved', verdictLabel: `recorded by ${ownerName(movement.tenantId)} · external settlement, reported`, reversible: false,
+        reasoning: ['Fraytline is a system of record — funds moved outside the platform', settles ? 'Balance closed — movement settled' : 'Balance remains open'],
+      }, { title: `Payment observed · ${movementId}`, body: fmtMoney(event.value), tone: 'ok' });
+    },
+
+    scheduleService: (fleetId) => {
+      const s = get();
+      const vehicle = s.fleet.find((v) => v.id === fleetId);
+      if (!vehicle || vehicle.status === 'en-route') return;
+      set((st) => ({
+        fleet: st.fleet.map((v) => (v.id === fleetId ? { ...v, status: 'service-due', serviceDueDays: 3 } : v)),
+      }));
+      writeLedger({
+        tenantId: vehicle.tenantId, actor: 'user', actorName: ownerName(vehicle.tenantId),
+        action: `Scheduled ${vehicle.plate} for workshop service in 3 days`,
+        verdict: 'approved', verdictLabel: `scheduled by ${ownerName(vehicle.tenantId)}`, reversible: false,
+      }, { title: `${vehicle.plate} → service in 3 days`, tone: 'ember' });
+    },
+
+    completeService: (fleetId) => {
+      const s = get();
+      const vehicle = s.fleet.find((v) => v.id === fleetId);
+      if (!vehicle) return;
+      set((st) => ({
+        fleet: st.fleet.map((v) =>
+          v.id === fleetId
+            ? {
+                ...v, status: 'available', serviceDueDays: undefined,
+                compliance: v.compliance?.map((c) => (c.status === 'due' ? { ...c, status: 'ok' as const } : c)),
+              }
+            : v,
+        ),
+      }));
+      writeLedger({
+        tenantId: vehicle.tenantId, actor: 'user', actorName: ownerName(vehicle.tenantId),
+        action: `Completed service on ${vehicle.plate} — unit back available`,
+        verdict: 'approved', verdictLabel: `completed by ${ownerName(vehicle.tenantId)}`, reversible: false,
+      }, { title: `${vehicle.plate} back available`, tone: 'ok' });
     },
 
     startTrip: (movementId) => {

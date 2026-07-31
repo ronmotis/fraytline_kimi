@@ -1,0 +1,73 @@
+# Fraytline — Spec Alignment Tracker
+
+Living traceability doc for aligning this prototype with
+[`FRAYTLINE_PRODUCT_DELIVERY_SPEC_V1_0.md`](spec/FRAYTLINE_PRODUCT_DELIVERY_SPEC_V1_0.md).
+
+Scope of this round: **UI/experience alignment only** (front-end, seed-data store).
+Backend/foundation epics (E0–E14) are out of scope for this round.
+
+Legend: ☐ pending · ◐ in progress · ☑ done · — not applicable this round
+
+## Phase 0 — Setup
+
+| Item | Spec refs | Status |
+|---|---|---|
+| Feature branch `app/ui-spec-alignment` | DEL-02 | ☑ |
+| Spec copied to `docs/spec/` | — | ☑ |
+| Baseline build green (fixed 6 pre-existing TS errors: missing `recordPayment`/`paidTotal`/`PAYMENT_METHOD_LABEL`/`scheduleService`/`completeService`/`customerRef` in store) | — | ☑ |
+| Note: `npm run lint` has 22 pre-existing errors on `main` (shadcn `ui/` + effects patterns) — per-phase gate is "no *new* lint errors" | — | ☑ |
+
+## Phase 1 — Navigation & surfaces
+
+| Item | Spec refs | Status |
+|---|---|---|
+| Primary nav regrouped to 8 areas: Today, Orders & Sourcing, Movements, Evidence & Documents, Relationships, Commercial, Insights, Administration | UX-13, UX-04 | ☐ |
+| Role-aware labels; one shell | UX-02, UX-13 | ☐ |
+| Vocabulary pass: Order/request, Private sourcing/tender, Award, Movement, Trip (driver projection only), Relationship Exchange | §13 content vocabulary | ☐ |
+| Old routes keep working (redirects) | — | ☐ |
+
+## Phase 2 — Truth, freshness & intelligence grammar
+
+| Item | Spec refs | Status |
+|---|---|---|
+| Shared TruthBadge/StateLabel set for 7 state families (color + icon + text) | UX-12, DATA-09 | ☐ |
+| Seed data carries truth state, source, observed/updated time, freshness | UX-23, DATA-09/10 | ☐ |
+| Explanation cards: recommendation, facts/rules, missing evidence, confidence, approval, feedback; rule vs model vs human distinguished | UX-25, CAP-17 | ☐ |
+| Empty/unknown vocabulary: Not provided / Not authorized / Unavailable / Stale / Not applicable / Needs review | UX-24 | ☐ |
+| Original currency everywhere; conversions as labeled projections w/ source+time+status | INV-07, CAP-24-4/5/9, FIN-04 | ☐ |
+
+## Phase 3 — Visual register
+
+| Item | Spec refs | Status |
+|---|---|---|
+| Azure/M365 enterprise register: quiet grays, hairline borders, one Fraytline blue, teal for intelligence, orange sparing | UX-11 | ☐ |
+| Calm dense layouts; grouping over card sprawl; tables/side panels/command bars | UX-11, UX-14 | ☐ |
+| Consistent status grammar across Today/Movements/Dispatch/Exchange | UX-12 | ☐ |
+| Light theme complete; dark mode only if already present | UX-11 | ☐ |
+
+## Phase 4 — Missing surfaces
+
+| Item | Spec refs | Status |
+|---|---|---|
+| Evidence & Documents / readiness workspace | SCR-13, CAP-10, WF-06 | ☐ |
+| Invoice package preview (original currency, versions, manifest, named approval) | SCR-14, CAP-11 | ☐ |
+| Dispute case (open/respond/resolve, append-only lineage) | SCR-15, CAP-11, WF-07 | ☐ |
+| Passport center (claim-by-claim eligibility, expiry, provisional, unverified ≠ verified) | SCR-03, CAP-02, WF-02 | ☐ |
+| Administration workspace (people/roles, tenant settings, reference data, audit/export) | SCR-02, CAP-01-4 | ☐ |
+| Payment **observations** reframe (reported/verified/mismatched/reconciled; no pay/transfer/release language) | CAP-21, WF-09, INV-01, FIN-01/02 | ☐ |
+
+## Phase 5 — QA & docs
+
+| Item | Spec refs | Status |
+|---|---|---|
+| `npm run build` + `npm run lint` green | — | ☐ |
+| Route-by-route smoke (both tenants, several roles) | — | ☐ |
+| No forbidden bare claims ("live", "verified", "paid", "compliant") without source/freshness | §13 | ☐ |
+| README surface table updated | — | ☐ |
+
+## Hard invariants respected this round
+
+- INV-01 / FIN-01: no funds actions anywhere — observations only.
+- INV-07 / CAP-24: original-currency truth; conversions labeled projections.
+- INV-12: no public Exchange/auction/API surface added.
+- UX-09: nothing added that would imply cross-tenant visibility.
