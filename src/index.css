@@ -29,6 +29,7 @@
     --warn: #d99a26;        --warn-rgb: 217 154 38;
     --danger: #e05d4d;      --danger-rgb: 224 93 77;
     --ok: #5cc38f;          --ok-rgb: 92 195 143;
+    --dispute-rgb: 185 138 236;
     --quote: #94a3b8;       --quote-rgb: 148 163 184;
     --glow-ember: rgba(217, 162, 59, 0.30);
     --glow-teal: rgba(79, 168, 206, 0.26);
@@ -84,6 +85,7 @@
     --warn: #96640A;        --warn-rgb: 150 100 10;
     --danger: #B8232F;      --danger-rgb: 184 35 47;
     --ok: #0F7B4C;          --ok-rgb: 15 123 76;
+    --dispute-rgb: 109 40 217;
     --quote: #5A6FA8;       --quote-rgb: 90 111 168;
     --glow-ember: rgba(224, 74, 47, 0.18);
     --glow-teal: rgba(52, 81, 224, 0.16);
@@ -139,6 +141,7 @@
     --warn: #CA5010;        --warn-rgb: 202 80 16;
     --danger: #D13438;      --danger-rgb: 209 52 56;
     --ok: #107C10;          --ok-rgb: 16 124 16;
+    --dispute-rgb: 92 46 145;
     --quote: #5B5FC7;       --quote-rgb: 91 95 199;
     --glow-ember: rgba(15, 108, 189, 0.18);
     --glow-teal: rgba(3, 131, 135, 0.16);
@@ -194,6 +197,7 @@
     --warn: #FFB224;        --warn-rgb: 255 178 36;
     --danger: #E5484D;      --danger-rgb: 229 72 77;
     --ok: #46A758;          --ok-rgb: 70 167 88;
+    --dispute-rgb: 210 121 228;
     --quote: #7C8CF8;       --quote-rgb: 124 140 248;
     --glow-ember: rgba(250, 250, 250, 0.14);
     --glow-teal: rgba(142, 124, 240, 0.30);
@@ -250,6 +254,7 @@
     --warn: #C77414;        --warn-rgb: 199 116 20;
     --danger: #E34F4F;      --danger-rgb: 227 79 79;
     --ok: #17A673;          --ok-rgb: 23 166 115;
+    --dispute-rgb: 126 34 206;
     --quote: #54708C;       --quote-rgb: 84 112 140;
     --glow-ember: rgba(255, 122, 26, 0.22);
     --glow-teal: rgba(18, 59, 93, 0.18);
@@ -306,6 +311,7 @@
     --warn: #E8A33D;        --warn-rgb: 232 163 61;
     --danger: #E34F4F;      --danger-rgb: 227 79 79;
     --ok: #17A673;          --ok-rgb: 23 166 115;
+    --dispute-rgb: 192 132 252;
     --quote: #6E93B5;       --quote-rgb: 110 147 181;
     --glow-ember: rgba(255, 122, 26, 0.25);
     --glow-teal: rgba(79, 147, 206, 0.22);
@@ -361,6 +367,7 @@
     --warn: #E3B341;        --warn-rgb: 227 179 65;
     --danger: #F85149;      --danger-rgb: 248 81 73;
     --ok: #3FB950;          --ok-rgb: 63 185 80;
+    --dispute-rgb: 183 148 244;
     --quote: #8B9CF0;       --quote-rgb: 139 156 240;
     --glow-ember: rgba(47, 129, 247, 0.25);
     --glow-teal: rgba(57, 197, 240, 0.20);

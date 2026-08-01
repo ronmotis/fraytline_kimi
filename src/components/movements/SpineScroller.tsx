@@ -7,8 +7,10 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, FileText, ShieldAlert } from 'lucide-react';
-import type { ApprovalAction, BorderCrossing, Leg, Movement } from '@/store';
+import type { ApprovalAction, BorderCrossing, FactTruth, Leg, Movement } from '@/store';
 import { fmtMoney } from '@/store';
+import StateLabel from '@/components/StateLabel';
+import { TRUTH_FAMILY } from '@/components/stateGrammar';
 import { cn } from '@/lib/utils';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -25,6 +27,9 @@ interface SpineNode {
   status: 'done' | 'current' | 'upcoming';
   border?: BorderCrossing;
   partner?: string;
+  truth?: FactTruth;
+  truthSource?: string;
+  truthAt?: string;
 }
 
 type Item =
@@ -91,7 +96,13 @@ function buildItems(m: Movement, simple: boolean): Item[] {
       raw.push({ node: { kind: 'destination', label: `Destination — ${m.to}`, sub: 'consignee delivery', time: x.time, status: x.status }, msLabel: x.label });
       return;
     }
-    raw.push({ node: { kind: 'milestone', label: x.label, time: x.time, status: x.status }, msLabel: x.label });
+    raw.push({
+      node: {
+        kind: 'milestone', label: x.label, time: x.time, status: x.status,
+        truth: x.truth, truthSource: x.source, truthAt: x.observedAt ?? x.updatedAt,
+      },
+      msLabel: x.label,
+    });
   });
 
   if (simple) {
@@ -466,6 +477,11 @@ export default function SpineScroller({
                       {n.kind === 'milestone' && (
                         <div className="text-text-3">
                           {n.status === 'current' ? 'In progress now' : n.status === 'done' ? `Completed ${n.time}` : `Expected ${n.time}`}
+                          {n.truth && (
+                            <div className="mt-1">
+                              <StateLabel state={TRUTH_FAMILY[n.truth]} source={n.truthSource} at={n.truthAt} />
+                            </div>
+                          )}
                         </div>
                       )}
                     </div>

@@ -30,11 +30,11 @@ Legend: ☐ pending · ◐ in progress · ☑ done · — not applicable this ro
 
 | Item | Spec refs | Status |
 |---|---|---|
-| Shared TruthBadge/StateLabel set for 7 state families (color + icon + text) | UX-12, DATA-09 | ☐ |
-| Seed data carries truth state, source, observed/updated time, freshness | UX-23, DATA-09/10 | ☐ |
-| Explanation cards: recommendation, facts/rules, missing evidence, confidence, approval, feedback; rule vs model vs human distinguished | UX-25, CAP-17 | ☐ |
-| Empty/unknown vocabulary: Not provided / Not authorized / Unavailable / Stale / Not applicable / Needs review | UX-24 | ☐ |
-| Original currency everywhere; conversions as labeled projections w/ source+time+status | INV-07, CAP-24-4/5/9, FIN-04 | ☐ |
+| Shared TruthBadge/StateLabel set for 7 state families (color + icon + text) | UX-12, DATA-09 | ☑ (`src/components/StateLabel.tsx` — 7 families, icon+label+source+time; new `dispute` token in all 7 themes) |
+| Seed data carries truth state, source, observed/updated time, freshness | UX-23, DATA-09/10 | ☑ (optional `truth`/`source`/`observedAt`/`updatedAt` on Milestone/MoneyEvent/Doc; populated for MR-2481, partial MR-2483 & SV-104 — incl. reported/disputed/stale examples) |
+| Explanation cards: recommendation, facts/rules, missing evidence, confidence, approval, feedback; rule vs model vs human distinguished | UX-25, CAP-17 | ☑ (`src/components/ExplanationCard.tsx` with origin tag; adopted in QuoteComposer "Why this price" — model card for memory price, rule card for guardrail) |
+| Empty/unknown vocabulary: Not provided / Not authorized / Unavailable / Stale / Not applicable / Needs review | UX-24 | ☑ (`tone` prop on EmptyState with spec-exact wording; applied in RailTabs Docs/Money/Exceptions empty states) |
+| Original currency everywhere; conversions as labeled projections w/ source+time+status | INV-07, CAP-24-4/5/9, FIN-04 | ☑ (Money tab: original currency primary/unlabeled; corridor conversions rendered as "≈ … · projection · ECB reference 06:00"; truth/source/time per doc, money event & spine milestone via StateLabel) |
 
 ## Phase 3 — Visual register
 

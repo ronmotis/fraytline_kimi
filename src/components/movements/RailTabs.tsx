@@ -8,11 +8,14 @@ import {
   Landmark, MessageSquare, Percent, Plus, Receipt, Scale,
 } from 'lucide-react';
 import { useStore, useActiveTenant, fmtMoney, paidTotal } from '@/store';
-import type { ApprovalAction, MoneyEvent, Movement, Party } from '@/store';
+import type { ApprovalAction, Currency, MoneyEvent, Movement, Party } from '@/store';
 import DocChip from '@/components/DocChip';
 import MemoryChip from '@/components/MemoryChip';
 import ApprovalCard from '@/components/ApprovalCard';
 import ConfidenceRing from '@/components/ConfidenceRing';
+import EmptyState from '@/components/EmptyState';
+import StateLabel from '@/components/StateLabel';
+import { TRUTH_FAMILY } from '@/components/stateGrammar';
 import { corridorCurrencies, FX_RATES } from './geo';
 import RecordPaymentModal from './RecordPaymentModal';
 import type { DocDrawerTarget } from './DocDrawer';
@@ -189,6 +192,9 @@ function DocsTab({
               <DocChip doc={d} />
             </span>
             <span className="flex items-center gap-1.5">
+              {d.truth && (
+                <StateLabel state={TRUTH_FAMILY[d.truth]} source={d.source} at={d.observedAt ?? d.updatedAt} />
+              )}
               {d.status === 'expiring' && pendingException && !portal && (
                 <button
                   onClick={() => setRenewOpen((v) => !v)}
@@ -208,9 +214,7 @@ function DocsTab({
           </motion.div>
         ))}
         {docs.length === 0 && (
-          <div className="rounded-card border border-dashed border-line-strong p-4 text-center text-caption text-text-3">
-            No documents visible in this view.
-          </div>
+          <EmptyState tone="not-provided" compact body="No documents visible in this view — the source has not supplied any." />
         )}
       </div>
 
@@ -258,6 +262,16 @@ function MoneyTab({ movement }: { movement: Movement }) {
   const paidAmt = paidTotal(movement);
   const outstanding = Math.max(0, priceAmt - paidAmt);
 
+  // FX projections (INV-07, CAP-24): original currency is the truth — any converted
+  // figure is a labeled projection with source + rate time, never primary.
+  const FX_RATE_AT = 'ECB reference 06:00';
+  const fxNum = (c: Currency) => Number(FX_RATES[c].replace(/,/g, ''));
+  const projectTo = (amt: number, from: Currency, to: Currency) => {
+    const usd = from === 'USD' ? amt : amt / fxNum(from);
+    return Math.round(usd * fxNum(to));
+  };
+  const projections = currencies.filter((c) => c !== movement.price.currency);
+
   const approveAdvance = (ev: MoneyEvent) => {
     const usd = ev.value.currency === 'USD' ? ev.value.amount : Math.round(ev.value.amount / 130);
     const check = checkPolicy({ kind: 'expense', amountUsd: usd });
@@ -276,6 +290,12 @@ function MoneyTab({ movement }: { movement: Movement }) {
         <div>
           <div className="text-micro uppercase text-text-3">Quote value</div>
           <div className="mt-0.5 font-mono text-data-lg text-text-1">{fmtMoney(movement.price)}</div>
+          {projections.map((c) => (
+            <div key={c} className="mt-0.5 font-mono text-[11px] text-text-3">
+              ≈ {fmtMoney({ amount: projectTo(priceAmt, movement.price.currency, c), currency: c })}
+              <span className="text-teal"> · projection · {FX_RATE_AT}</span>
+            </div>
+          ))}
         </div>
         {laneFact ? (
           <MemoryChip factId={laneFact.id} />
@@ -328,6 +348,9 @@ function MoneyTab({ movement }: { movement: Movement }) {
 
       {/* money events timeline */}
       <div className="space-y-1.5">
+        {movement.moneyEvents.length === 0 && (
+          <EmptyState tone="not-provided" compact body="No money events recorded — nothing observed externally for this movement yet." />
+        )}
         {movement.moneyEvents.map((ev, i) => {
           const Icon = KIND_ICON[ev.kind];
           const isPaid = paid[ev.id] || ev.status === 'done';
@@ -349,6 +372,11 @@ function MoneyTab({ movement }: { movement: Movement }) {
                     ? `${ev.reference ? `ref ${ev.reference} · ` : ''}recorded by ${ev.recordedBy ?? '—'}${ev.at ? ` · ${ev.at}` : ''}`
                     : ev.kind}
                 </span>
+                {ev.truth && (
+                  <span className="mt-0.5 block">
+                    <StateLabel state={TRUTH_FAMILY[ev.truth]} source={ev.source} at={ev.observedAt ?? ev.updatedAt} />
+                  </span>
+                )}
               </span>
               <span className="font-mono text-data text-text-1">{fmtMoney(ev.value)}</span>
               {isPaid ? (
@@ -631,9 +659,7 @@ function ExceptionsTab({
       ))}
 
       {!movement.exceptionNote && localExceptions.length === 0 && movement.id !== 'MR-2481' && (
-        <div className="rounded-card border border-line-hairline bg-surface-2/40 p-4 text-center text-caption text-text-3">
-          No exceptions on this movement — the corridor is quiet.
-        </div>
+        <EmptyState tone="not-applicable" compact body="No exceptions on this movement — the corridor is quiet." />
       )}
 
       <button

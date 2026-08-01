@@ -16,6 +16,9 @@ export interface Money {
 
 export type DocStatus = 'verified' | 'pending' | 'expiring' | 'missing';
 
+/** Truth provenance (spec DATA-09/10, UX-23) — optional on facts; rendered via StateLabel. */
+export type FactTruth = 'reported' | 'verified' | 'disputed' | 'stale' | 'inferred';
+
 export interface Doc {
   id: string;
   name: string;
@@ -23,6 +26,10 @@ export interface Doc {
   expiresInHours?: number;
   /** fields the OS extracted — cited as memory evidence */
   fields?: { label: string; value: string }[];
+  truth?: FactTruth;
+  source?: string;
+  observedAt?: string;
+  updatedAt?: string;
 }
 
 export interface BorderCrossing {
@@ -54,6 +61,10 @@ export interface Milestone {
   label: string;
   time: string;
   status: 'done' | 'current' | 'upcoming';
+  truth?: FactTruth;
+  source?: string;
+  observedAt?: string;
+  updatedAt?: string;
 }
 
 export interface Party {
@@ -75,6 +86,10 @@ export interface MoneyEvent {
   reference?: string;
   recordedBy?: string;
   at?: string;
+  truth?: FactTruth;
+  source?: string;
+  observedAt?: string;
+  updatedAt?: string;
 }
 
 export interface Movement {

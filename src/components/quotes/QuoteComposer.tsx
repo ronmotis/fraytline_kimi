@@ -5,9 +5,9 @@ import {
   useStore, useActiveTenant, useTenantFacts, fmtMoney, ownerName,
 } from '@/store';
 import type { Doc, PriceSuggestion, Quote } from '@/store';
-import MemoryChip from '@/components/MemoryChip';
 import ConfidenceRing from '@/components/ConfidenceRing';
 import DocChip from '@/components/DocChip';
+import ExplanationCard from '@/components/ExplanationCard';
 import Materialize, { MatItem } from './Materialize';
 import { DAY_DATES, defaultPrice, parseBrief, pctAboveAvg, winProbability } from './quoteUtils';
 import type { BriefParse } from './quoteUtils';
@@ -457,36 +457,39 @@ export default function QuoteComposer({
                             transition={PANEL_SPRING}
                             className="overflow-hidden"
                           >
-                            <div className="mt-2 space-y-1.5 rounded-card border border-line-hairline bg-surface-2 p-3 text-caption text-text-2">
-                              <div className="flex flex-wrap items-center gap-1.5">
-                                <span className="font-mono text-teal">1.</span>
-                                Your corridor average: {fmtMoney({ amount: avg, currency })}
-                                {laneFact && <MemoryChip factId={laneFact.id} />}
-                                <span className="text-text-3">({laneFact?.evidenceCount ?? 0} moves · 90 days)</span>
-                              </div>
-                              {customerFact && (
-                                <div className="flex flex-wrap items-center gap-1.5">
-                                  <span className="font-mono text-teal">2.</span>
-                                  {parsed.day ?? 'Pickup'} fits <MemoryChip factId={customerFact.id} />
-                                </div>
-                              )}
-                              {crosses && tenant.id === 'meridian' && (
-                                <div className="flex flex-wrap items-center gap-1.5">
-                                  <span className="font-mono text-teal">3.</span>
-                                  Backhaul available Thursday → −$80 repositioning
-                                  {borderFact && <MemoryChip factId={borderFact.id} />}
-                                </div>
-                              )}
-                              <div className="flex flex-wrap items-center gap-1.5">
-                                <span className="font-mono text-teal">4.</span>
-                                Guardrail check: {guardrail.reason} {guardrail.verdict === 'block' ? '✗' : '✓'}
-                              </div>
-                              <div className="flex flex-wrap items-center gap-1.5">
-                                <span className="font-mono text-teal">5.</span>
-                                Win-probability at this price: <span className="font-mono text-text-1">{win}%</span>
-                                ({pctAboveAvg(price, avg)}% vs avg · band ≤+5% → 71%, ≥+15% → 22%)
-                                {winrateFact && <MemoryChip factId={winrateFact.id} />}
-                              </div>
+                            <div className="mt-2 space-y-2">
+                              <ExplanationCard
+                                origin="model"
+                                title={`Hold near ${fmtMoney({ amount: avg, currency })} — your corridor average`}
+                                outcome="win rate without giving up margin"
+                                facts={[
+                                  `Corridor average ${fmtMoney({ amount: avg, currency })} ◈ ${laneFact?.label ?? 'manual band'} (${laneFact?.evidenceCount ?? 0} moves · 90 days)`,
+                                  ...(customerFact ? [`${parsed.day ?? 'Pickup'} fits ◈ ${customerFact.label}`] : []),
+                                  ...(crosses && tenant.id === 'meridian' ? [`Backhaul available Thursday → −$80 repositioning${borderFact ? ` ◈ ${borderFact.label}` : ''}`] : []),
+                                  `Win probability at this price: ${win}% (${pctAboveAvg(price, avg)}% vs avg · band ≤+5% → 71%, ≥+15% → 22%)${winrateFact ? ` ◈ ${winrateFact.label}` : ''}`,
+                                ]}
+                                missing={
+                                  lowMemory
+                                    ? ['lane memory is thin — confidence below 60%']
+                                    : !laneFact
+                                      ? ['no corridor fact on file — priced from a manual band']
+                                      : undefined
+                                }
+                                confidence={suggestion?.confidence ?? 30}
+                                freshness={laneFact ? `memory updated ${laneFact.updatedAt}` : 'no lane memory on file'}
+                                approval={{ required: false }}
+                                onDismiss={() => setWhyOpen(false)}
+                              />
+                              <ExplanationCard
+                                origin="rule"
+                                title={`Guardrail — margin floor ${guardrail.verdict === 'block' ? 'breached' : 'passed'}`}
+                                outcome="keeps every quote inside your margin-floor policy"
+                                facts={[
+                                  guardrail.reason,
+                                  `margin +${marginPct}% at ${fmtMoney({ amount: price, currency })}`,
+                                ]}
+                                approval={{ required: guardrail.verdict !== 'auto', who: 'Owner' }}
+                              />
                             </div>
                           </motion.div>
                         )}

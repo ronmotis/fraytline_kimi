@@ -25,6 +25,7 @@ module.exports = {
         warn: 'rgb(var(--warn-rgb) / <alpha-value>)',
         danger: 'rgb(var(--danger-rgb) / <alpha-value>)',
         ok: 'rgb(var(--ok-rgb) / <alpha-value>)',
+        dispute: 'rgb(var(--dispute-rgb) / <alpha-value>)',
         quote: 'rgb(var(--quote-rgb) / <alpha-value>)',
         // shadcn/ui compat
         border: "hsl(var(--border))",
