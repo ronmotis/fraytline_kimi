@@ -9,8 +9,9 @@ const EASE = [0.16, 1, 0.3, 1] as [number, number, number, number];
 const METHODS: PaymentMethod[] = ['bank', 'mobile-money', 'cash', 'cheque'];
 
 /**
- * Record a payment against a movement — Fraytline is a system of record only:
- * the money moves outside (bank, mobile money, cash); this logs that it happened.
+ * Record a payment observation against a movement — Fraytline is a system of
+ * record only: the money moves outside (bank, mobile money, cash); this logs
+ * that it was observed. New observations enter as trust 'reported' (CAP-21).
  */
 export default function RecordPaymentModal({
   movement,
@@ -51,7 +52,7 @@ export default function RecordPaymentModal({
       >
         <div className="mb-1 flex items-center justify-between">
           <div className="flex items-center gap-2 text-body-strong text-text-1">
-            <Landmark className="h-4 w-4 text-teal" /> Record payment · {movement.id}
+            <Landmark className="h-4 w-4 text-teal" /> Record payment observation · {movement.id}
           </div>
           <button onClick={onClose} className="rounded p-1 text-text-3 hover:text-text-1"><X className="h-4 w-4" /></button>
         </div>
@@ -115,13 +116,13 @@ export default function RecordPaymentModal({
             )}>
               {closes
                 ? 'Closes the balance — movement will settle if delivered.'
-                : <>Partial payment — <span className="font-mono">{fmtMoney({ amount: outstanding - amt, currency })}</span> remains after this.</>}
+                : <>Partial observation — <span className="font-mono">{fmtMoney({ amount: outstanding - amt, currency })}</span> remains after this.</>}
             </div>
           )}
 
           <div className="rounded-card border border-teal/20 bg-teal-dim/30 px-3 py-2 text-caption text-teal">
-            Fraytline is a system of record — no money moves here. This logs a payment that
-            happened outside (bank, mobile money, cash) into the audit ledger.
+            Fraytline is a system of record — no money moves here. This logs a payment
+            observed outside (bank, mobile money, cash) into the audit ledger.
           </div>
         </div>
 
@@ -131,7 +132,7 @@ export default function RecordPaymentModal({
             onClick={submit}
             className="rounded-chip bg-ember px-4 py-2 text-small font-medium text-canvas transition-colors hover:bg-ember-hi disabled:cursor-not-allowed disabled:opacity-40"
           >
-            Record payment
+            Record observation
           </button>
           <button onClick={onClose} className="rounded-chip px-3 py-2 text-small text-text-3 transition-colors hover:text-text-1">Cancel</button>
         </div>

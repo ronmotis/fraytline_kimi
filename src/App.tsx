@@ -13,7 +13,8 @@ import Settings from './pages/Settings'
 import Onboarding from './pages/Onboarding'
 import Login from './pages/Login'
 import Audit from './pages/Audit'
-import Stub from './pages/Stub'
+import Evidence from './pages/Evidence'
+import Commercial from './pages/Commercial'
 
 export default function App() {
   return (
@@ -33,8 +34,8 @@ export default function App() {
         <Route path="/actions" element={<Actions />} />
         <Route path="/audit" element={<Audit />} />
         <Route path="/exchange" element={<Exchange />} />
-        <Route path="/evidence" element={<Stub name="Evidence & Documents" hint="Requirements, ePOD, versions, readiness and invoice packages land here in Phase 4 of the spec alignment." />} />
-        <Route path="/commercial" element={<Stub name="Commercial" hint="Agreements, rates, invoices, disputes and payment observations land here in Phase 4 of the spec alignment." />} />
+        <Route path="/evidence" element={<Evidence />} />
+        <Route path="/commercial" element={<Commercial />} />
         <Route path="/network" element={<Network />} />
         <Route path="/settings" element={<Settings />} />
         <Route path="*" element={<Navigate to="/today" replace />} />

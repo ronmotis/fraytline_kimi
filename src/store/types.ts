@@ -75,6 +75,9 @@ export interface Party {
 
 export type PaymentMethod = 'bank' | 'mobile-money' | 'cash' | 'cheque';
 
+/** Trust state of an external payment observation (spec CAP-21) — never a funds action. */
+export type PaymentTrust = 'reported' | 'verified' | 'mismatched' | 'reconciled' | 'disputed';
+
 export interface MoneyEvent {
   id: string;
   label: string;
@@ -86,6 +89,8 @@ export interface MoneyEvent {
   reference?: string;
   recordedBy?: string;
   at?: string;
+  /** payment observations only (CAP-21) — reported by default until human-verified */
+  trust?: PaymentTrust;
   truth?: FactTruth;
   source?: string;
   observedAt?: string;
@@ -122,9 +127,51 @@ export interface Movement {
   pickupIn?: string; // human countdown label e.g. '26h'
 }
 
-export type InquiryStatus = 'new' | 'triaged' | 'quoted' | 'closed';
+// ---- Commercial surface (spec CAP-11, SCR-14/15) ----
 
-export interface Inquiry {
+export type InvoiceStatus = 'draft' | 'ready' | 'issued' | 'disputed' | 'credited';
+
+/** Counterparty invoice package between named seller/buyer — original currency is truth. */
+export interface Invoice {
+  id: string;
+  tenantId: string;
+  movementId: string;
+  seller: string;
+  buyer: string;
+  currency: Currency;
+  amount: number;
+  status: InvoiceStatus;
+  /** exact document versions pinned into the package manifest (CAP-10-4) */
+  docVersions: { docId: string; version: string }[];
+  issuedBy?: string; // named human approval (CAP-11-2)
+  issuedAt?: string;
+}
+
+export type DisputeStatus = 'open' | 'responded' | 'on-hold' | 'resolved';
+
+/** Append-only assertion in a dispute thread — originals are never edited (WF-07). */
+export interface DisputeAssertion {
+  by: string;
+  text: string;
+  at: string;
+}
+
+/** Bilateral dispute against an exact invoice/movement/doc subject (spec CAP-11, SCR-15). */
+export interface Dispute {
+  id: string;
+  tenantId: string;
+  subject: string; // exact ref e.g. 'MR-2481 · Phytosanitary Certificate (doc-phyto)'
+  category: string;
+  contestedAmount?: Money; // original amount/currency — never converted
+  assertions: DisputeAssertion[]; // append-only lineage
+  status: DisputeStatus;
+  owner: string;
+  dueAt?: string;
+  resolution?: { text: string; by: string; at: string };
+  openedAt: string;
+}
+
+export type InquiryStatus = 'new' | 'triaged' | 'quoted' | 'closed';export interface Inquiry {
   id: string;
   tenantId: string;
   customer: string;

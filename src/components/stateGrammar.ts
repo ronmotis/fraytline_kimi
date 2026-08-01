@@ -5,7 +5,7 @@ import type { LucideIcon } from 'lucide-react';
 import {
   AlertTriangle, Ban, BadgeCheck, History, MessageSquare, Scale, Sparkles,
 } from 'lucide-react';
-import type { FactTruth } from '@/store';
+import type { FactTruth, PaymentTrust } from '@/store';
 
 export type StateFamily =
   | 'confirmed' // verified/current/ready — restrained positive
@@ -33,4 +33,13 @@ export const TRUTH_FAMILY: Record<FactTruth, StateFamily> = {
   disputed: 'disputed',
   stale: 'stale',
   inferred: 'inferred',
+};
+
+/** Payment-observation trust states (CAP-21) → state families + display labels. */
+export const TRUST_FAMILY: Record<PaymentTrust, { family: StateFamily; label: string }> = {
+  reported: { family: 'reported', label: 'reported' },
+  verified: { family: 'confirmed', label: 'verified' },
+  mismatched: { family: 'disputed', label: 'mismatched' },
+  disputed: { family: 'disputed', label: 'disputed' },
+  reconciled: { family: 'confirmed', label: 'reconciled' },
 };

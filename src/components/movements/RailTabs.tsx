@@ -310,11 +310,11 @@ function MoneyTab({ movement }: { movement: Movement }) {
         ) : null}
       </div>
 
-      {/* payments received — system of record */}
+      {/* payments observed — system of record */}
       <div className="rounded-card border border-line-hairline bg-surface-2/50 p-3">
         <div className="flex items-center justify-between gap-2">
           <div>
-            <div className="text-micro uppercase text-text-3">Received</div>
+            <div className="text-micro uppercase text-text-3">Observed</div>
             <div className="mt-0.5 font-mono text-data text-ok">{fmtMoney({ amount: paidAmt, currency: movement.price.currency })}</div>
           </div>
           <div className="text-right">
@@ -326,10 +326,10 @@ function MoneyTab({ movement }: { movement: Movement }) {
           <button
             onClick={() => setPayOpen(true)}
             disabled={!canSettle}
-            title={canSettle ? 'Log a payment that happened outside Fraytline' : 'Recording payments needs an Owner or Finance sign-in'}
+            title={canSettle ? 'Log a payment observed outside Fraytline' : 'Recording observations needs an Owner or Finance sign-in'}
             className="flex items-center gap-1.5 rounded-chip bg-ember px-2.5 py-1.5 text-caption font-medium text-canvas transition-colors hover:bg-ember-hi disabled:cursor-not-allowed disabled:opacity-40"
           >
-            <Banknote className="h-3.5 w-3.5" /> Record payment
+            <Banknote className="h-3.5 w-3.5" /> Record observation
           </button>
         </div>
         {/* progress — paid share of the invoice */}
@@ -342,7 +342,7 @@ function MoneyTab({ movement }: { movement: Movement }) {
           />
         </div>
         {!canSettle && (
-          <div className="mt-1.5 text-[10px] text-text-3">Owner / Finance record payments · ledger only, no funds move here</div>
+          <div className="mt-1.5 text-[10px] text-text-3">Owner / Finance record observations · ledger only, no funds move here</div>
         )}
       </div>
 

@@ -1,5 +1,5 @@
 // Canonical demo universe (design.md §12). All pages reference this data.
-import type { Tenant, Person, Customer, Movement, Quote, FleetUnit, Driver, MemoryFact, Policy, ApprovalAction, LedgerEntry, ExchangeLoad, ExchangeCapacity, DockMessage, AutonomyLevel, Inquiry } from './types';
+import type { Tenant, Person, Customer, Movement, Quote, FleetUnit, Driver, MemoryFact, Policy, ApprovalAction, LedgerEntry, ExchangeLoad, ExchangeCapacity, DockMessage, AutonomyLevel, Inquiry, Invoice, Dispute } from './types';
 
 export const DEMO_NOW = 'Tuesday, 14 May · 08:12 EAT';
 
@@ -158,6 +158,9 @@ export const movements: Movement[] = [
       { id: 'me-border', label: 'Border advance', value: { amount: 180, currency: 'USD' }, status: 'pending', kind: 'advance', truth: 'reported', source: 'driver · WhatsApp', observedAt: '04:40' },
       { id: 'me-partner', label: 'Partner handoff accrual · Rwanda Link', value: { amount: 620, currency: 'USD' }, status: 'pending', kind: 'settlement', truth: 'inferred', source: 'rate card · Rwanda Link', updatedAt: '06:00' },
       { id: 'me-fx', label: 'FX exposure KES→USD', value: { amount: 462, currency: 'USD' }, status: 'pending', kind: 'fx', truth: 'inferred', source: 'ECB reference 06:00', updatedAt: '06:00' },
+      // external payment observations (CAP-21) — funds moved outside; Fraytline records trust state
+      { id: 'me-pay-tt88931', label: 'Payment observed · Bank transfer', value: { amount: 2500, currency: 'USD' }, status: 'done', kind: 'payment', method: 'bank', reference: 'TT-88931', recordedBy: 'Amina', at: 'Mon 16:20', trust: 'verified', truth: 'verified', source: 'bank statement · Equity', observedAt: 'Mon 16:20' },
+      { id: 'me-pay-mm-2481', label: 'Payment observed · Mobile money', value: { amount: 700, currency: 'USD' }, status: 'done', kind: 'payment', method: 'mobile-money', reference: 'MPESA QX73K2', recordedBy: 'Wanjiru', at: '07:58', trust: 'reported', truth: 'reported', source: 'customer · WhatsApp', observedAt: '07:58' },
     ],
     milestones: [
       { id: 'm1', label: 'Departed Mombasa', time: 'Mon 06:40', status: 'done', truth: 'verified', source: 'telematics', observedAt: 'Mon 06:40' },
@@ -317,6 +320,7 @@ export const movements: Movement[] = [
     margin: { amount: 2100, currency: 'GHS' },
     moneyEvents: [
       { id: 'me-fuel-sv104', label: 'Fuel advance', value: { amount: 1800, currency: 'GHS' }, status: 'done', kind: 'advance', truth: 'verified', source: 'fuel card feed', observedAt: '06:20' },
+      { id: 'me-pay-sv104', label: 'Payment observed · Bank transfer', value: { amount: 4000, currency: 'GHS' }, status: 'done', kind: 'payment', method: 'bank', reference: 'GH-TRF-2210', recordedBy: 'Kwabena', at: 'Mon 11:40', trust: 'reconciled', truth: 'verified', source: 'bank feed · GCB', observedAt: 'Mon 11:40' },
     ],
     milestones: [
       { id: 'm1', label: 'Loaded Tema Port', time: '05:50', status: 'done', truth: 'verified', source: 'telematics', observedAt: '05:50' },
@@ -367,6 +371,39 @@ export const movements: Movement[] = [
     progress: 0,
     flags: ['GH', 'BF'],
     quoteId: 'Q-SV-02',
+  },
+];
+
+// Counterparty invoice packages (SCR-14, CAP-11) — seller-approved, original currency,
+// manifest pins exact document versions. MR-2481's package is ready for named approval.
+export const invoices: Invoice[] = [
+  {
+    id: 'INV-2481', tenantId: 'meridian', movementId: 'MR-2481',
+    seller: 'Meridian Freight Ltd', buyer: 'Bidco Africa Ltd',
+    currency: 'USD', amount: 4200, status: 'ready',
+    docVersions: [
+      { docId: 'doc-ci', version: 'v1 · BID-2024-1190' },
+      { docId: 'doc-pl', version: 'v1 · driver scan' },
+      { docId: 'doc-comesa', version: 'v2 · current card' },
+    ],
+  },
+];
+
+// Dispute cases (SCR-15, WF-07) — append-only assertion lineage, originals preserved.
+export const disputes: Dispute[] = [
+  {
+    id: 'DSP-2481-01', tenantId: 'meridian',
+    subject: 'MR-2481 · Phytosanitary Certificate (doc-phyto)',
+    category: 'evidence',
+    contestedAmount: { amount: 4200, currency: 'USD' },
+    assertions: [
+      { by: 'Bidco Africa', text: 'Issuer stamp on the filed copy differs from the certificate sighted at Mombasa loading — treating the copy as unverified until reconciled.', at: '07:45' },
+      { by: 'Wanjiru', text: 'Original was sighted at loading. Requesting the KEPHIS portal extract to clear the stamp mismatch.', at: '08:05' },
+    ],
+    status: 'open',
+    owner: 'Wanjiru',
+    dueAt: 'Wed 12:00 EAT',
+    openedAt: '07:45',
   },
 ];
 

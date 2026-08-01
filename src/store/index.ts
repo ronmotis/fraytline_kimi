@@ -6,7 +6,7 @@ import type {
   ApprovalAction, AutonomyLevel, Currency, DockMessage, Driver, ExchangeCapacity,
   ExchangeLoad, FleetUnit, IntentResult, LedgerEntry, MemoryFact, Money, MoneyEvent, Movement,
   Person, Policy, PolicyCheck, PriceSuggestion, FitResult, Quote, Role, Tenant, Toast,
-  Customer, FactKind, Capability, Inquiry, PaymentMethod,
+  Customer, FactKind, Capability, Inquiry, PaymentMethod, Invoice, Dispute,
 } from './types';
 import * as seed from './seed';
 
@@ -108,6 +108,8 @@ export interface StoreState {
   exchangeLoads: ExchangeLoad[];
   exchangeCapacity: ExchangeCapacity[];
   dockMessages: DockMessage[];
+  invoices: Invoice[];
+  disputes: Dispute[];
 
   // session actions
   signIn: (personId: string) => void;
@@ -159,6 +161,12 @@ export interface StoreState {
   assignDriver: (movementId: string, vehicleId: string) => void;
   startTrip: (movementId: string) => void;
   recordPayment: (movementId: string, input: { amount: number; currency: Currency; method: PaymentMethod; reference?: string }) => void;
+  // commercial surface (CAP-11 / CAP-21) — observations & append-only lineage, never funds actions
+  verifyPaymentObservation: (movementId: string, eventId: string) => void;
+  reconcilePaymentObservation: (movementId: string, eventId: string) => void;
+  issueInvoicePackage: (invoiceId: string) => void;
+  respondDispute: (disputeId: string, text: string) => void;
+  resolveDispute: (disputeId: string, resolution: string) => void;
   scheduleService: (fleetId: string) => void;
   completeService: (fleetId: string) => void;
   sendQuote: (quoteId: string) => void;
@@ -232,6 +240,8 @@ const baseStore = create<StoreState>()((set, get) => {
     exchangeLoads: seed.exchangeLoads,
     exchangeCapacity: seed.exchangeCapacity,
     dockMessages: seed.dockMessages,
+    invoices: seed.invoices,
+    disputes: seed.disputes,
 
     // ----- session -----
     sessionUserId: initSession.id,
@@ -822,6 +832,11 @@ const baseStore = create<StoreState>()((set, get) => {
         reference: input.reference,
         recordedBy: ownerName(movement.tenantId),
         at: nowTime(),
+        // new observations enter as 'reported' (CAP-21) — a human verifies/reconciles later
+        trust: 'reported',
+        truth: 'reported',
+        source: 'human intake',
+        observedAt: nowTime(),
       };
       // original-currency truth: an observation in another currency never settles the balance
       const paid = paidTotal(movement) + (input.currency === movement.price.currency ? input.amount : 0);
@@ -836,9 +851,120 @@ const baseStore = create<StoreState>()((set, get) => {
       writeLedger({
         tenantId: movement.tenantId, actor: 'user', actorName: ownerName(movement.tenantId),
         action: `Payment observed on ${movementId} · ${fmtMoney(event.value)} via ${PAYMENT_METHOD_LABEL[input.method]}${input.reference ? ` · ref ${input.reference}` : ''}`,
-        verdict: 'approved', verdictLabel: `recorded by ${ownerName(movement.tenantId)} · external settlement, reported`, reversible: false,
-        reasoning: ['Fraytline is a system of record — funds moved outside the platform', settles ? 'Balance closed — movement settled' : 'Balance remains open'],
+        verdict: 'approved', verdictLabel: `recorded by ${ownerName(movement.tenantId)} · external observation, reported`, reversible: false,
+        reasoning: ['Fraytline is a system of record — funds moved outside the platform', settles ? 'Balance fully observed — movement settled' : 'Balance remains open'],
       }, { title: `Payment observed · ${movementId}`, body: fmtMoney(event.value), tone: 'ok' });
+    },
+
+    // ----- commercial surface (CAP-11 / CAP-21) — never funds actions -----
+
+    verifyPaymentObservation: (movementId, eventId) => {
+      const s = get();
+      const movement = s.movements.find((m) => m.id === movementId);
+      const event = movement?.moneyEvents.find((e) => e.id === eventId && e.kind === 'payment');
+      if (!movement || !event || (event.trust !== 'reported' && event.trust !== 'mismatched')) return;
+      const name = sessionName(s.people, s.sessionUserId, movement.tenantId);
+      set((st) => ({
+        movements: st.movements.map((m) =>
+          m.id === movementId
+            ? { ...m, moneyEvents: m.moneyEvents.map((e) => (e.id === eventId ? { ...e, trust: 'verified' as const, truth: 'verified' as const, updatedAt: nowTime() } : e)) }
+            : m,
+        ),
+      }));
+      writeLedger({
+        tenantId: movement.tenantId, actor: 'user', actorName: name,
+        action: `Payment observation verified on ${movementId} · ${fmtMoney(event.value)}${event.reference ? ` · ref ${event.reference}` : ''}`,
+        verdict: 'approved', verdictLabel: `human-verified external observation · ${name}`, reversible: false,
+        reasoning: ['Human-verified external observation — no funds moved by Fraytline', `Source: ${event.source ?? 'manual intake'}`],
+      }, { title: `Observation verified · ${movementId}`, body: fmtMoney(event.value), tone: 'ok' });
+    },
+
+    reconcilePaymentObservation: (movementId, eventId) => {
+      const s = get();
+      const movement = s.movements.find((m) => m.id === movementId);
+      const event = movement?.moneyEvents.find((e) => e.id === eventId && e.kind === 'payment');
+      if (!movement || !event || event.trust === 'reconciled') return;
+      const name = sessionName(s.people, s.sessionUserId, movement.tenantId);
+      set((st) => ({
+        movements: st.movements.map((m) =>
+          m.id === movementId
+            ? { ...m, moneyEvents: m.moneyEvents.map((e) => (e.id === eventId ? { ...e, trust: 'reconciled' as const, truth: 'verified' as const, updatedAt: nowTime() } : e)) }
+            : m,
+        ),
+      }));
+      writeLedger({
+        tenantId: movement.tenantId, actor: 'user', actorName: name,
+        action: `Payment observation reconciled on ${movementId} · ${fmtMoney(event.value)}${event.reference ? ` · ref ${event.reference}` : ''}`,
+        verdict: 'approved', verdictLabel: `reconciled by ${name} · matched to obligation`, reversible: false,
+        reasoning: ['Reconciliation preserves source, original currency and prior trust history'],
+      }, { title: `Observation reconciled · ${movementId}`, body: fmtMoney(event.value), tone: 'ok' });
+    },
+
+    issueInvoicePackage: (invoiceId) => {
+      const s = get();
+      const invoice = s.invoices.find((i) => i.id === invoiceId);
+      if (!invoice || invoice.status !== 'ready') return;
+      const name = sessionName(s.people, s.sessionUserId, invoice.tenantId);
+      set((st) => ({
+        invoices: st.invoices.map((i) =>
+          i.id === invoiceId ? { ...i, status: 'issued' as const, issuedBy: name, issuedAt: nowTime() } : i,
+        ),
+      }));
+      writeLedger({
+        tenantId: invoice.tenantId, actor: 'user', actorName: name,
+        action: `Issued invoice package ${invoice.id} · ${invoice.seller} → ${invoice.buyer} · ${fmtMoney({ amount: invoice.amount, currency: invoice.currency })}`,
+        verdict: 'approved', verdictLabel: `named approval · issued by ${name}`, reversible: false,
+        reasoning: [
+          `Package manifest pins ${invoice.docVersions.length} exact document version${invoice.docVersions.length === 1 ? '' : 's'}`,
+          'Amount stays in original currency — no conversion',
+        ],
+      }, { title: `Invoice ${invoice.id} issued`, body: `${invoice.buyer} · ${fmtMoney({ amount: invoice.amount, currency: invoice.currency })}`, tone: 'ok' });
+    },
+
+    respondDispute: (disputeId, text) => {
+      const s = get();
+      const dispute = s.disputes.find((d) => d.id === disputeId);
+      const trimmed = text.trim();
+      if (!dispute || dispute.status === 'resolved' || !trimmed) return;
+      const name = sessionName(s.people, s.sessionUserId, dispute.tenantId);
+      set((st) => ({
+        disputes: st.disputes.map((d) =>
+          d.id === disputeId
+            ? {
+                ...d,
+                status: d.status === 'open' ? 'responded' as const : d.status,
+                assertions: [...d.assertions, { by: name, text: trimmed, at: nowTime() }],
+              }
+            : d,
+        ),
+      }));
+      writeLedger({
+        tenantId: dispute.tenantId, actor: 'user', actorName: name,
+        action: `Responded to dispute ${dispute.id} · assertion appended`,
+        verdict: 'approved', verdictLabel: `assertion by ${name} · append-only`, reversible: false,
+        reasoning: ['Original assertions and documents preserved — corrections append'],
+      }, { title: `Dispute ${dispute.id} updated`, body: 'assertion appended to the thread', tone: 'ok' });
+    },
+
+    resolveDispute: (disputeId, resolution) => {
+      const s = get();
+      const dispute = s.disputes.find((d) => d.id === disputeId);
+      const trimmed = resolution.trim();
+      if (!dispute || dispute.status === 'resolved' || !trimmed) return;
+      const name = sessionName(s.people, s.sessionUserId, dispute.tenantId);
+      set((st) => ({
+        disputes: st.disputes.map((d) =>
+          d.id === disputeId
+            ? { ...d, status: 'resolved' as const, resolution: { text: trimmed, by: name, at: nowTime() } }
+            : d,
+        ),
+      }));
+      writeLedger({
+        tenantId: dispute.tenantId, actor: 'user', actorName: name,
+        action: `Resolved dispute ${dispute.id} — ${trimmed}`,
+        verdict: 'approved', verdictLabel: `resolved by ${name} · append-only lineage`, reversible: false,
+        reasoning: ['Resolution recorded as a new entry — original assertions remain auditable'],
+      }, { title: `Dispute ${dispute.id} resolved`, tone: 'ok' });
     },
 
     scheduleService: (fleetId) => {

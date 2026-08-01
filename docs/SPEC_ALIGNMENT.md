@@ -49,12 +49,12 @@ Legend: ☐ pending · ◐ in progress · ☑ done · — not applicable this ro
 
 | Item | Spec refs | Status |
 |---|---|---|
-| Evidence & Documents / readiness workspace | SCR-13, CAP-10, WF-06 | ☐ |
-| Invoice package preview (original currency, versions, manifest, named approval) | SCR-14, CAP-11 | ☐ |
-| Dispute case (open/respond/resolve, append-only lineage) | SCR-15, CAP-11, WF-07 | ☐ |
+| Evidence & Documents / readiness workspace | SCR-13, CAP-10, WF-06 | ☑ (`src/pages/Evidence.tsx` — KPI strip, movement×doc requirements table with truth/expiry StateLabels, per-movement current readiness re-evaluated via `src/lib/readiness.ts`, drilldown panel with rule ExplanationCard + movement link-through) |
+| Invoice package preview (original currency, versions, manifest, named approval) | SCR-14, CAP-11 | ☑ (Commercial → Invoices: `Invoice` type + `INV-2481` seed; charge lines in original currency, exact-version manifest, excluded-items callout, "Approve & issue · {name}" wired to `issueInvoicePackage`; CAP-10-4 delivered/evidenced/invoice-ready/issued/payment-observed state ladder) |
+| Dispute case (open/respond/resolve, append-only lineage) | SCR-15, CAP-11, WF-07 | ☑ (Commercial → Disputes: `Dispute` type + open seed on MR-2481 doc-phyto with 2 assertions; attributed assertion thread, respond box → `respondDispute`, resolve flow → `resolveDispute`, "originals preserved · corrections append" lineage note) |
 | Passport center (claim-by-claim eligibility, expiry, provisional, unverified ≠ verified) | SCR-03, CAP-02, WF-02 | ☐ |
 | Administration workspace (people/roles, tenant settings, reference data, audit/export) | SCR-02, CAP-01-4 | ☐ |
-| Payment **observations** reframe (reported/verified/mismatched/reconciled; no pay/transfer/release language) | CAP-21, WF-09, INV-01, FIN-01/02 | ☐ |
+| Payment **observations** reframe (reported/verified/mismatched/reconciled; no pay/transfer/release language) | CAP-21, WF-09, INV-01, FIN-01/02 | ☑ (`PaymentTrust` on MoneyEvent + `TRUST_FAMILY` map; MR-2481 verified/reported + SV-104 reconciled seeds; `recordPayment` enters as `trust: 'reported'`; `verifyPaymentObservation`/`reconcilePaymentObservation` actions; Commercial → Payment observations grouped by currency with per-row verify/reconcile gated on `can('settle')`; RecordPaymentModal + RailTabs Money tab relabeled to observation vocabulary) |
 
 ## Phase 5 — QA & docs
 
