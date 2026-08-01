@@ -47,7 +47,7 @@ export default function TenantSwitcher() {
                     <span className="block truncate text-small text-text-1">{t.name}</span>
                     <span className="block truncate text-caption text-text-3">{t.descriptor}</span>
                   </span>
-                  {t.id === tenant.id && <Check className="h-4 w-4 shrink-0 text-teal" />}
+                  {t.id === tenant.id && <Check className="h-4 w-4 shrink-0 text-ember" />}
                 </button>
               ))}
             </motion.div>

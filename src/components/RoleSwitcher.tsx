@@ -44,7 +44,7 @@ export default function RoleSwitcher() {
                   className="flex w-full items-center justify-between rounded-chip px-2.5 py-1.5 text-small text-text-2 transition-colors hover:bg-surface-2 hover:text-text-1"
                 >
                   {r}
-                  {r === role && <Check className="h-3.5 w-3.5 text-teal" />}
+                  {r === role && <Check className="h-3.5 w-3.5 text-ember" />}
                 </button>
               ))}
             </motion.div>

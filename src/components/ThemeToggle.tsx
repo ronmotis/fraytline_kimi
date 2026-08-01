@@ -9,7 +9,7 @@ const EASE = [0.16, 1, 0.3, 1] as [number, number, number, number];
 
 /**
  * Theme picker — button in the top bar opens a dropdown with all themes.
- * Dark (Brass & Glacier) stays the default; selection persists via localStorage.
+ * Fluent Ops (light) is the default; selection persists via localStorage.
  */
 export default function ThemeToggle() {
   const theme = useTheme();
@@ -94,7 +94,7 @@ export default function ThemeToggle() {
                     ) : (
                       <Sun className="h-3 w-3 shrink-0 text-text-3" />
                     )}
-                    {active && <Check className="h-3.5 w-3.5 shrink-0 text-teal" />}
+                    {active && <Check className="h-3.5 w-3.5 shrink-0 text-ember" />}
                   </button>
                 );
               })}

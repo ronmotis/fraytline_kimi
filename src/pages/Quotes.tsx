@@ -323,7 +323,7 @@ function NewInquiryModal({
                   onClick={() => setChannel(c)}
                   className={cn(
                     'rounded-chip border px-2.5 py-1 text-caption capitalize transition-colors',
-                    channel === c ? 'border-teal/50 bg-teal-dim text-teal' : 'border-line-hairline text-text-3 hover:text-text-2',
+                    channel === c ? 'border-ember/50 bg-ember-dim text-ember' : 'border-line-hairline text-text-3 hover:text-text-2',
                   )}
                 >
                   {c}

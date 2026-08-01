@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark light" />
     <script>
-      /* theme boot: apply saved choice before first paint — dark is the default */
+      /* theme boot: apply saved choice before first paint — fluent is the default */
       (function () {
         var VALID = ['dark', 'light', 'fluent', 'noir', 'harbor', 'hmidnight', 'signal'];
-        var t = 'dark';
+        var t = 'fluent';
         try {
           var s = localStorage.getItem('fraytline-theme');
           if (s && VALID.indexOf(s) !== -1) t = s;

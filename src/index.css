@@ -7,7 +7,7 @@
 @layer base {
   :root {
     /* ============================================================
-       Fraytline theme tokens — DARK (default): "Brass & Glacier"
+       Fraytline theme tokens — DARK: "Brass & Glacier"
        Enterprise ink-navy, brass = operator action, glacier = intelligence
        ============================================================ */
     --canvas: #070d1a;      --canvas-rgb: 7 13 26;

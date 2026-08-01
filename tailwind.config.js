@@ -6,8 +6,8 @@ module.exports = {
     extend: {
       colors: {
         // Fraytline theme tokens — driven by CSS custom properties so the
-        // dark (Brass & Glacier, default) and light (Flagship Light) themes
-        // switch via [data-theme] on <html>. <alpha-value> keeps /opacity modifiers working.
+        // fluent (Fluent Ops, default light) and signal (Signal Blue, dark)
+        // themes switch via [data-theme] on <html>. <alpha-value> keeps /opacity modifiers working.
         canvas: 'rgb(var(--canvas-rgb) / <alpha-value>)',
         'surface-1': 'rgb(var(--surface-1-rgb) / <alpha-value>)',
         'surface-2': 'rgb(var(--surface-2-rgb) / <alpha-value>)',

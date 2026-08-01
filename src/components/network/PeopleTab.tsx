@@ -113,7 +113,7 @@ export default function PeopleTab() {
                 transition={{ delay: 0.1 + i * 0.06, duration: 0.24, ease: EASE }}
                 className={cn(
                   'flex items-center gap-3 rounded-card border p-3.5 transition-all duration-150',
-                  isCurrent ? 'border-teal/40 bg-teal-dim' : 'border-line-hairline bg-surface-1 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-glow-teal',
+                  isCurrent ? 'border-teal/40 bg-teal-dim' : 'border-line-hairline bg-surface-1 hover:border-line-strong',
                 )}
               >
                 <div className="min-w-0 flex-1">
@@ -193,7 +193,7 @@ function InviteModal({ onClose, onSent }: { onClose: () => void; onSent: (email:
               onClick={() => setRole(r)}
               className={cn(
                 'rounded-chip border px-2.5 py-1.5 text-caption transition-colors',
-                role === r ? 'border-teal bg-teal-dim text-teal' : 'border-line-hairline text-text-2 hover:border-line-strong',
+                role === r ? 'border-ember bg-ember-dim text-ember' : 'border-line-hairline text-text-2 hover:border-line-strong',
               )}
             >
               {r}

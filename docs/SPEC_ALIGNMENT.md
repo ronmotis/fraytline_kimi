@@ -40,10 +40,10 @@ Legend: ☐ pending · ◐ in progress · ☑ done · — not applicable this ro
 
 | Item | Spec refs | Status |
 |---|---|---|
-| Azure/M365 enterprise register: quiet grays, hairline borders, one Fraytline blue, teal for intelligence, orange sparing | UX-11 | ☐ |
-| Calm dense layouts; grouping over card sprawl; tables/side panels/command bars | UX-11, UX-14 | ☐ |
-| Consistent status grammar across Today/Movements/Dispatch/Exchange | UX-12 | ☐ |
-| Light theme complete; dark mode only if already present | UX-11 | ☐ |
+| Azure/M365 enterprise register: quiet grays, hairline borders, one Fraytline blue, teal for intelligence, orange sparing | UX-11 | ☑ (`fluent` now the default theme; `signal` the dark counterpart. Both blocks already on-register: fluent = neutral grays + `#0F6CBD` action + Fluent teal intelligence; signal = blue-slate + `#2F81F7` azure + cyan. Teal-discipline sweep: 5 plain-selection misuses moved from teal → ember — ThemeToggle/TenantSwitcher/RoleSwitcher active checks, Quotes channel picker, PeopleTab invite-role picker) |
+| Calm dense layouts; grouping over card sprawl; tables/side panels/command bars | UX-11, UX-14 | ☑ (light pass — only one egregious decorative shadow on routine cards: PeopleTab role-list hover lift+teal-glow downgraded to hairline border hover. All other `shadow-modal` uses are dropdowns/modals/toasts where elevation is correct; `shadow-glow-ember` reserved for primary CTAs) |
+| Consistent status grammar across Today/Movements/Dispatch/Exchange | UX-12 | ☑ (StateLabel adopted in RailTabs/SpineScroller/QuoteComposer; StatusPill `Booked` moved off teal to blue operational family — teal is intelligence-only) |
+| Light theme complete; dark mode only if already present | UX-11 | ☑ (light `fluent` is default via `getTheme()` fallback + `index.html` boot script; `toggleTheme()` flips fluent ↔ signal; all 7 themes retained, picker lists fluent/signal first) |
 
 ## Phase 4 — Missing surfaces
 

@@ -4,7 +4,7 @@ import type { MovementStatus } from '@/store';
 const STYLES: Record<MovementStatus, { text: string; bg: string; border: string; live?: boolean; dashed?: boolean; flat?: boolean }> = {
   Draft: { text: 'text-text-3', bg: 'bg-transparent', border: 'border-text-3/50', dashed: true },
   Quoted: { text: 'text-quote', bg: 'bg-transparent', border: 'border-quote/50' },
-  Booked: { text: 'text-teal', bg: 'bg-teal-dim', border: 'border-teal/30' },
+  Booked: { text: 'text-ember', bg: 'bg-transparent', border: 'border-ember/40' },
   'In Transit': { text: 'text-ember', bg: 'bg-ember-dim', border: 'border-ember/30', live: true },
   'At Border': { text: 'text-warn', bg: 'bg-warn/10', border: 'border-warn/30', live: true },
   Exception: { text: 'text-danger', bg: 'bg-danger/10', border: 'border-danger/30', live: true },
