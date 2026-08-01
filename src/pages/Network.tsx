@@ -31,9 +31,9 @@ export default function Network() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.24, ease: EASE }}
       >
-        <h1 className="font-display text-h1 text-text-1">Network</h1>
+        <h1 className="font-display text-h1 text-text-1">Relationships</h1>
         <p className="mt-1 text-body text-text-2">
-          One operating system — tenants, branches, people, fleet, and partners at any scale.
+          One operating system — tenants, branches, people, fleet, and trusted partners at any scale.
         </p>
       </motion.div>
 

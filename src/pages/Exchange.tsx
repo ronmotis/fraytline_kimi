@@ -108,9 +108,9 @@ export default function Exchange() {
         className="flex flex-wrap items-end justify-between gap-4"
       >
         <div>
-          <h1 className="font-display text-h1 text-text-1">Exchange</h1>
+          <h1 className="font-display text-h1 text-text-1">Relationship Exchange</h1>
           <p className="mt-1 text-body text-text-2">
-            Capacity and loads across the operator network — matched against <span className="text-teal">your</span> model.
+            Governed sourcing across your trusted relationships — matched against <span className="text-teal">your</span> model. Audience never widens automatically.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-4">

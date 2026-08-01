@@ -21,10 +21,10 @@ Legend: ☐ pending · ◐ in progress · ☑ done · — not applicable this ro
 
 | Item | Spec refs | Status |
 |---|---|---|
-| Primary nav regrouped to 8 areas: Today, Orders & Sourcing, Movements, Evidence & Documents, Relationships, Commercial, Insights, Administration | UX-13, UX-04 | ☐ |
-| Role-aware labels; one shell | UX-02, UX-13 | ☐ |
-| Vocabulary pass: Order/request, Private sourcing/tender, Award, Movement, Trip (driver projection only), Relationship Exchange | §13 content vocabulary | ☐ |
-| Old routes keep working (redirects) | — | ☐ |
+| Primary nav regrouped to 8 areas: Today, Orders & Sourcing, Movements, Evidence & Documents, Relationships, Commercial, Insights, Administration | UX-13, UX-04 | ☑ |
+| Role-aware labels; one shell | UX-02, UX-13 | ☑ (existing role system: RoleBanner, role-adapted pages, driver/customer redirects) |
+| Vocabulary pass: Order/request, Private sourcing/tender, Award, Movement, Trip (driver projection only), Relationship Exchange | §13 content vocabulary | ☑ (Exchange → Relationship Exchange, Network → Relationships, Quotes subtitle → orders & private sourcing) |
+| Old routes keep working (redirects) | — | ☑ (no path renames — all original routes preserved; `/evidence` + `/commercial` added as stubs) |
 
 ## Phase 2 — Truth, freshness & intelligence grammar
 

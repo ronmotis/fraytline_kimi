@@ -131,7 +131,7 @@ export default function Quotes() {
         <div>
           <h1 className="font-display text-h1 text-text-1">Quotes</h1>
           <p className="mt-1 text-caption text-text-3">
-            {tenant.name} · quote-to-dispatch pipeline · priced from memory ◈
+            {tenant.name} · orders & private sourcing pipeline · priced from memory ◈
           </p>
         </div>
         <div className="flex items-center gap-2">

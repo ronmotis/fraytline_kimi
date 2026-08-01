@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   LayoutDashboard, Route as RouteIcon, FileText, Truck, ArrowLeftRight,
   Brain, ShieldCheck, Building2, Settings, Bell, ChevronLeft, ChevronRight,
-  Sparkles, X, ScrollText, LogOut,
+  Sparkles, X, ScrollText, LogOut, FileCheck, Banknote,
 } from 'lucide-react';
 import {
   useStore, useActiveTenant, usePendingApprovals, useTenantMovements, useTenantDock,
@@ -140,19 +140,68 @@ function LeftRail() {
   const unreviewed = facts.filter((f) => f.status === 'unreviewed').length;
   const attention = pending.length + unassigned + exceptions;
 
-  const items: { to: string; label: string; icon: typeof LayoutDashboard; badge?: number; badgeTone?: 'danger' | 'ember'; tealDot?: boolean }[] = [
-    { to: '/today', label: 'Today', icon: LayoutDashboard, badge: attention || undefined, badgeTone: exceptions ? 'danger' : undefined },
-    { to: '/movements', label: 'Movements', icon: RouteIcon, badge: inTransit || undefined },
-    { to: '/quotes', label: 'Quotes', icon: FileText, badge: awaitingQuote || undefined },
-    { to: '/dispatch', label: 'Dispatch', icon: Truck, badge: unassigned || undefined, badgeTone: 'ember' },
-    { to: '/exchange', label: 'Exchange', icon: ArrowLeftRight, tealDot: openLoads > 0 },
-    { to: '/memory', label: 'Memory', icon: Brain, tealDot: unreviewed > 0 },
-    { to: '/actions', label: 'Autonomy', icon: ShieldCheck, badge: pending.length || undefined, badgeTone: 'ember' },
-    { to: '/audit', label: 'Audit', icon: ScrollText },
-    { to: '/network', label: 'Network', icon: Building2 },
+  type NavItem = { to: string; label: string; icon: typeof LayoutDashboard; badge?: number; badgeTone?: 'danger' | 'ember'; tealDot?: boolean };
+  type NavSection = { title?: string; items: NavItem[] };
+
+  // Primary navigation grouped by the spec's 8 areas (UX-13); labels follow the
+  // content vocabulary (§13) — Exchange is the Relationship Exchange, Trip stays
+  // a driver projection, sourcing is private.
+  const sections: NavSection[] = [
+    {
+      items: [
+        { to: '/today', label: 'Today', icon: LayoutDashboard, badge: attention || undefined, badgeTone: exceptions ? 'danger' : undefined },
+      ],
+    },
+    {
+      title: 'Orders & Sourcing',
+      items: [
+        { to: '/quotes', label: 'Quotes', icon: FileText, badge: awaitingQuote || undefined },
+        { to: '/exchange', label: 'Exchange', icon: ArrowLeftRight, tealDot: openLoads > 0 },
+      ],
+    },
+    {
+      title: 'Movements',
+      items: [
+        { to: '/movements', label: 'Movements', icon: RouteIcon, badge: inTransit || undefined },
+        { to: '/dispatch', label: 'Dispatch', icon: Truck, badge: unassigned || undefined, badgeTone: 'ember' },
+      ],
+    },
+    {
+      title: 'Evidence & Documents',
+      items: [
+        { to: '/evidence', label: 'Evidence', icon: FileCheck },
+      ],
+    },
+    {
+      title: 'Relationships',
+      items: [
+        { to: '/network', label: 'Network', icon: Building2 },
+      ],
+    },
+    {
+      title: 'Commercial',
+      items: [
+        { to: '/commercial', label: 'Commercial', icon: Banknote },
+      ],
+    },
+    {
+      title: 'Insights',
+      items: [
+        { to: '/memory', label: 'Memory', icon: Brain, tealDot: unreviewed > 0 },
+        { to: '/actions', label: 'Autonomy', icon: ShieldCheck, badge: pending.length || undefined, badgeTone: 'ember' },
+      ],
+    },
   ];
 
-  const renderItem = (item: (typeof items)[number]) => {
+  const adminSection: NavSection = {
+    title: 'Administration',
+    items: [
+      { to: '/audit', label: 'Audit', icon: ScrollText },
+      { to: '/settings', label: 'Settings', icon: Settings },
+    ],
+  };
+
+  const renderItem = (item: NavItem) => {
     const active = location.pathname.startsWith(item.to);
     const Icon = item.icon;
     return (
@@ -194,11 +243,25 @@ function LeftRail() {
     );
   };
 
+  const renderSection = (section: NavSection, i: number) => (
+    <div key={section.title ?? 'today'} className={cn('flex flex-col gap-1', i > 0 && 'mt-2')}>
+      {section.title && (
+        <div
+          aria-hidden
+          className="whitespace-nowrap px-3 text-[9px] uppercase tracking-widest text-text-3 opacity-0 transition-opacity duration-150 group-hover/rail:opacity-100"
+        >
+          {section.title}
+        </div>
+      )}
+      {section.items.map(renderItem)}
+    </div>
+  );
+
   return (
-    <nav className="group/rail fixed bottom-0 left-0 top-14 z-30 flex w-16 flex-col gap-1 overflow-hidden border-r border-line-hairline bg-surface-1 px-2 py-3 transition-all duration-200 ease-out-expo hover:w-[232px]">
-      {items.map(renderItem)}
+    <nav className="group/rail fixed bottom-0 left-0 top-14 z-30 flex w-16 flex-col gap-1 overflow-y-auto overflow-x-hidden border-r border-line-hairline bg-surface-1 px-2 py-3 transition-all duration-200 ease-out-expo hover:w-[232px]">
+      {sections.map(renderSection)}
       <div className="mt-auto border-t border-line-hairline pt-2">
-        {renderItem({ to: '/settings', label: 'Settings', icon: Settings })}
+        {renderSection(adminSection, 0)}
       </div>
     </nav>
   );
