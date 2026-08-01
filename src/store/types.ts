@@ -171,6 +171,41 @@ export interface Dispute {
   openedAt: string;
 }
 
+// ---- Carrier passport & trust (spec CAP-02, SCR-03, WF-02) ----
+
+/** Claim lifecycle — unverified interest is never rendered as verified/awardable (CAP-02-1). */
+export type ClaimStatus =
+  | 'unverified_interest' // bounded self-registration — minimal claims, not awardable
+  | 'pending'             // verification requested / in review
+  | 'verified'            // verified for the named claim only
+  | 'provisional'         // shipper attestation — names attestor, auto-expires, never silently verified
+  | 'expired'             // lapsed — history preserved, current eligibility changes
+  | 'failed'              // verification failed
+  | 'disputed';           // contested — correctable/appealable (CAP-02-13)
+
+export interface PassportClaim {
+  id: string;
+  name: string; // e.g. 'Operating licence', 'COMESA insurance'
+  status: ClaimStatus;
+  source?: string;
+  updatedAt?: string;
+  expiresInDays?: number;
+  /** provisional only — visibly names who attested (CAP-02-3) */
+  attestor?: string;
+  note?: string;
+}
+
+/** Passport of a carrier this tenant works with — claim-specific, never a universal badge. */
+export interface CarrierPassport {
+  id: string;
+  tenantId: string; // owning tenant — the tenant that works with this carrier
+  carrier: string;
+  lanes: string[];
+  capacitySummary: string;
+  claims: PassportClaim[];
+  overallNote?: string;
+}
+
 export type InquiryStatus = 'new' | 'triaged' | 'quoted' | 'closed';export interface Inquiry {
   id: string;
   tenantId: string;

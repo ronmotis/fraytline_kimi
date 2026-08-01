@@ -1,5 +1,5 @@
 // Canonical demo universe (design.md §12). All pages reference this data.
-import type { Tenant, Person, Customer, Movement, Quote, FleetUnit, Driver, MemoryFact, Policy, ApprovalAction, LedgerEntry, ExchangeLoad, ExchangeCapacity, DockMessage, AutonomyLevel, Inquiry, Invoice, Dispute } from './types';
+import type { Tenant, Person, Customer, Movement, Quote, FleetUnit, Driver, MemoryFact, Policy, ApprovalAction, LedgerEntry, ExchangeLoad, ExchangeCapacity, DockMessage, AutonomyLevel, Inquiry, Invoice, Dispute, CarrierPassport } from './types';
 
 export const DEMO_NOW = 'Tuesday, 14 May · 08:12 EAT';
 
@@ -371,6 +371,54 @@ export const movements: Movement[] = [
     progress: 0,
     flags: ['GH', 'BF'],
     quoteId: 'Q-SV-02',
+  },
+];
+
+// Carrier passports (SCR-03, CAP-02, WF-02) — passports of carriers each tenant works
+// with. Claim-specific verification; unverified interest is never awardable.
+export const passports: CarrierPassport[] = [
+  {
+    id: 'pp-rwlink', tenantId: 'meridian', carrier: 'Rwanda Link Logistics',
+    lanes: ['Kampala→Kigali', 'Kigali→Kampala'],
+    capacitySummary: '6 trucks · 2 tautliners · Kigali-based · on-time 96%',
+    claims: [
+      { id: 'cl-rw-1', name: 'Operating licence', status: 'verified', source: 'RURA registry check', updatedAt: '11 May' },
+      { id: 'cl-rw-2', name: 'COMESA insurance', status: 'verified', source: 'Jubilee · surety portal', updatedAt: '9 May' },
+      { id: 'cl-rw-3', name: 'EAC transit bond', status: 'verified', source: 'surety portal · Jubilee', updatedAt: '06:00', expiresInDays: 12, note: 'Renewal due — same surety as MR-2481 bond' },
+      { id: 'cl-rw-4', name: 'Driver licence · class CE', status: 'verified', source: 'NTSA cross-check', updatedAt: '28 Apr' },
+    ],
+    overallNote: 'Verified claim-by-claim for the Kigali corridor — not a blanket approval.',
+  },
+  {
+    id: 'pp-riftvalley', tenantId: 'meridian', carrier: 'Rift Valley Carriers',
+    lanes: ['Mombasa→Kampala', 'Nairobi→Kisumu'],
+    capacitySummary: '4 trucks · self-registered 3 weeks ago',
+    claims: [
+      { id: 'cl-rv-1', name: 'Operating licence', status: 'provisional', attestor: 'Bidco Africa', source: 'shipper attestation', updatedAt: '2 May', expiresInDays: 30, note: 'Shipper attestation · auto-expires in 30 days unless verified — never silently becomes Fraytline-verified' },
+      { id: 'cl-rv-2', name: 'COMESA insurance', status: 'pending', source: 'document scan · in review', updatedAt: 'Mon 14:02' },
+      { id: 'cl-rv-3', name: 'Abnormal-load permit', status: 'failed', source: 'KeNHA response', updatedAt: '6 May', note: 'Rejected — axle-load diagram missing · correctable' },
+    ],
+    overallNote: 'Provisional on Bidco’s attestation only — claim-specific, time-boxed.',
+  },
+  {
+    id: 'pp-kumasi', tenantId: 'savannah', carrier: 'Kumasi Roadways Ltd',
+    lanes: ['Accra→Kumasi', 'Tema→Accra'],
+    capacitySummary: '2 trucks · self-registered interest',
+    claims: [
+      { id: 'cl-kr-1', name: 'Operating licence', status: 'unverified_interest', source: 'carrier self-registration', updatedAt: '13 May' },
+    ],
+    overallNote: 'Self-registered interest — no compliance evidence requested yet. Not verified, not awardable.',
+  },
+  {
+    id: 'pp-volta', tenantId: 'savannah', carrier: 'Volta Transit Co.',
+    lanes: ['Tema→Accra', 'Accra→Ouagadougou'],
+    capacitySummary: '5 trucks · 1 reefer · Tema yard',
+    claims: [
+      { id: 'cl-vt-1', name: 'Operating licence', status: 'expired', source: 'DVLA registry check', updatedAt: '22 Apr', note: 'Renewal filed — original claim and history preserved' },
+      { id: 'cl-vt-2', name: 'Goods-in-transit insurance', status: 'disputed', source: 'policy scan · State Insurance', updatedAt: '07:50', note: 'Cocoa Processing Co. contests cover amount after the SV-104 incident' },
+      { id: 'cl-vt-3', name: 'Roadworthy certificate', status: 'verified', source: 'DVLA inspection', updatedAt: '30 Apr' },
+    ],
+    overallNote: 'Two claims block current eligibility — correction path open on both.',
   },
 ];
 

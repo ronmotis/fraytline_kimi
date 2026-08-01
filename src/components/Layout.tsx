@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   LayoutDashboard, Route as RouteIcon, FileText, Truck, ArrowLeftRight,
   Brain, ShieldCheck, Building2, Settings, Bell, ChevronLeft, ChevronRight,
-  Sparkles, X, ScrollText, LogOut, FileCheck, Banknote,
+  Sparkles, X, ScrollText, LogOut, FileCheck, Banknote, IdCard,
 } from 'lucide-react';
 import {
   useStore, useActiveTenant, usePendingApprovals, useTenantMovements, useTenantDock,
@@ -176,6 +176,7 @@ function LeftRail() {
       title: 'Relationships',
       items: [
         { to: '/network', label: 'Network', icon: Building2 },
+        { to: '/passport', label: 'Passports', icon: IdCard },
       ],
     },
     {

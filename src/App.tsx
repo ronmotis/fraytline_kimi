@@ -15,6 +15,7 @@ import Login from './pages/Login'
 import Audit from './pages/Audit'
 import Evidence from './pages/Evidence'
 import Commercial from './pages/Commercial'
+import Passport from './pages/Passport'
 
 export default function App() {
   return (
@@ -37,6 +38,7 @@ export default function App() {
         <Route path="/evidence" element={<Evidence />} />
         <Route path="/commercial" element={<Commercial />} />
         <Route path="/network" element={<Network />} />
+        <Route path="/passport" element={<Passport />} />
         <Route path="/settings" element={<Settings />} />
         <Route path="*" element={<Navigate to="/today" replace />} />
       </Route>

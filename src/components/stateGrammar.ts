@@ -5,7 +5,7 @@ import type { LucideIcon } from 'lucide-react';
 import {
   AlertTriangle, Ban, BadgeCheck, History, MessageSquare, Scale, Sparkles,
 } from 'lucide-react';
-import type { FactTruth, PaymentTrust } from '@/store';
+import type { FactTruth, PaymentTrust, ClaimStatus } from '@/store';
 
 export type StateFamily =
   | 'confirmed' // verified/current/ready — restrained positive
@@ -42,4 +42,19 @@ export const TRUST_FAMILY: Record<PaymentTrust, { family: StateFamily; label: st
   mismatched: { family: 'disputed', label: 'mismatched' },
   disputed: { family: 'disputed', label: 'disputed' },
   reconciled: { family: 'confirmed', label: 'reconciled' },
+};
+
+/**
+ * Passport claim states (CAP-02) → state families + display labels.
+ * unverified_interest stays muted and is labeled exactly "unverified interest" —
+ * it must never render as verified/awardable. Provisional stays visibly provisional.
+ */
+export const CLAIM_STATE: Record<ClaimStatus, { family: StateFamily; label: string }> = {
+  unverified_interest: { family: 'stale', label: 'unverified interest' },
+  pending: { family: 'reported', label: 'verification pending' },
+  verified: { family: 'confirmed', label: 'verified' },
+  provisional: { family: 'warning', label: 'provisional' },
+  expired: { family: 'denied', label: 'expired' },
+  failed: { family: 'denied', label: 'verification failed' },
+  disputed: { family: 'disputed', label: 'disputed' },
 };

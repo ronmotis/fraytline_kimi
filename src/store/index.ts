@@ -6,7 +6,7 @@ import type {
   ApprovalAction, AutonomyLevel, Currency, DockMessage, Driver, ExchangeCapacity,
   ExchangeLoad, FleetUnit, IntentResult, LedgerEntry, MemoryFact, Money, MoneyEvent, Movement,
   Person, Policy, PolicyCheck, PriceSuggestion, FitResult, Quote, Role, Tenant, Toast,
-  Customer, FactKind, Capability, Inquiry, PaymentMethod, Invoice, Dispute,
+  Customer, FactKind, Capability, Inquiry, PaymentMethod, Invoice, Dispute, CarrierPassport,
 } from './types';
 import * as seed from './seed';
 
@@ -110,6 +110,7 @@ export interface StoreState {
   dockMessages: DockMessage[];
   invoices: Invoice[];
   disputes: Dispute[];
+  passports: CarrierPassport[];
 
   // session actions
   signIn: (personId: string) => void;
@@ -167,6 +168,9 @@ export interface StoreState {
   issueInvoicePackage: (invoiceId: string) => void;
   respondDispute: (disputeId: string, text: string) => void;
   resolveDispute: (disputeId: string, resolution: string) => void;
+  // passport claims (CAP-02) — demand-led verification requests and correction/appeal path
+  requestClaimVerification: (passportId: string, claimId: string) => void;
+  appealClaim: (passportId: string, claimId: string) => void;
   scheduleService: (fleetId: string) => void;
   completeService: (fleetId: string) => void;
   sendQuote: (quoteId: string) => void;
@@ -242,6 +246,7 @@ const baseStore = create<StoreState>()((set, get) => {
     dockMessages: seed.dockMessages,
     invoices: seed.invoices,
     disputes: seed.disputes,
+    passports: seed.passports,
 
     // ----- session -----
     sessionUserId: initSession.id,
@@ -967,6 +972,56 @@ const baseStore = create<StoreState>()((set, get) => {
       }, { title: `Dispute ${dispute.id} resolved`, tone: 'ok' });
     },
 
+    requestClaimVerification: (passportId, claimId) => {
+      const s = get();
+      const passport = s.passports.find((p) => p.id === passportId);
+      const claim = passport?.claims.find((c) => c.id === claimId);
+      if (!passport || !claim) return;
+      if (claim.status !== 'unverified_interest' && claim.status !== 'expired') return;
+      const name = sessionName(s.people, s.sessionUserId, passport.tenantId);
+      set((st) => ({
+        passports: st.passports.map((p) =>
+          p.id === passportId
+            ? { ...p, claims: p.claims.map((c) => (c.id === claimId ? { ...c, status: 'pending' as const, updatedAt: nowTime() } : c)) }
+            : p,
+        ),
+      }));
+      writeLedger({
+        tenantId: passport.tenantId, actor: 'user', actorName: name,
+        action: `Verification requested · ${passport.carrier} · ${claim.name}`,
+        verdict: 'approved', verdictLabel: `requested by ${name} · demand-led, claim-specific`, reversible: false,
+        reasoning: [
+          'Verification is demand-led and claim-specific — never a universal badge (CAP-02)',
+          'Only the evidence required for this claim is requested (WF-02 step 3)',
+        ],
+      }, { title: `Verification requested · ${claim.name}`, body: passport.carrier, tone: 'ember' });
+    },
+
+    appealClaim: (passportId, claimId) => {
+      const s = get();
+      const passport = s.passports.find((p) => p.id === passportId);
+      const claim = passport?.claims.find((c) => c.id === claimId);
+      if (!passport || !claim) return;
+      if (claim.status !== 'disputed' && claim.status !== 'failed') return;
+      const name = sessionName(s.people, s.sessionUserId, passport.tenantId);
+      set((st) => ({
+        passports: st.passports.map((p) =>
+          p.id === passportId
+            ? { ...p, claims: p.claims.map((c) => (c.id === claimId ? { ...c, status: 'pending' as const, updatedAt: nowTime() } : c)) }
+            : p,
+        ),
+      }));
+      writeLedger({
+        tenantId: passport.tenantId, actor: 'user', actorName: name,
+        action: `Correction / appeal opened · ${passport.carrier} · ${claim.name} (${claim.status} → pending)`,
+        verdict: 'approved', verdictLabel: `correction path opened by ${name} · original claim preserved`, reversible: false,
+        reasoning: [
+          'Correction appends a new review — the original claim and evidence history are preserved (CAP-02-4)',
+          'Appeal proceeds without exposing another tenant’s private evidence (CAP-02-13)',
+        ],
+      }, { title: `Appeal opened · ${claim.name}`, body: `${passport.carrier} · back in review`, tone: 'ok' });
+    },
+
     scheduleService: (fleetId) => {
       const s = get();
       const vehicle = s.fleet.find((v) => v.id === fleetId);
@@ -1177,6 +1232,9 @@ export const useTenantLedger = () =>
 
 export const useTenantDock = () =>
   useStore((s) => s.dockMessages.filter((m) => m.tenantId === s.activeTenantId));
+
+export const useTenantPassports = () =>
+  useStore((s) => s.passports.filter((p) => p.tenantId === s.activeTenantId));
 
 export const useFact = (factId?: string) =>
   useStore((s) => s.memoryFacts.find((f) => f.id === factId));
