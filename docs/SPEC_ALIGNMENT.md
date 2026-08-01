@@ -60,10 +60,10 @@ Legend: ☐ pending · ◐ in progress · ☑ done · — not applicable this ro
 
 | Item | Spec refs | Status |
 |---|---|---|
-| `npm run build` + `npm run lint` green | — | ☐ |
-| Route-by-route smoke (both tenants, several roles) | — | ☐ |
-| No forbidden bare claims ("live", "verified", "paid", "compliant") without source/freshness | §13 | ☐ |
-| README surface table updated | — | ☐ |
+| `npm run build` + `npm run lint` green | — | ☑ (build green; lint 22+1 = pre-existing baseline, zero new across all phases) |
+| Route-by-route smoke (both tenants, several roles) | — | ☑ (all 14 routes serve 200 on production preview; in-browser visual smoke not run — no browser tooling in this environment) |
+| No forbidden bare claims ("live", "verified", "paid", "compliant") without source/freshness | §13 | ☑ (fixed 3 INV-01 escrow violations in Exchange DealRoom/CapacityBoard — awards recorded, payment stays outside platform; "Live operations" → "Operations map"; prose "live" → "available") |
+| README surface table updated | — | ☑ (8-area nav + all new surfaces documented) |
 
 ## Hard invariants respected this round
 

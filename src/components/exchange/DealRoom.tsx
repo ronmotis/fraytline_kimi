@@ -68,7 +68,7 @@ export default function DealRoom({ load, onClose }: { load: ExchangeLoad; onClos
     setThread((t) => [...t, { id: `m${t.length + 1}`, side: 'us', text: `Accepted ${fmt(theirs)} — within band ◈, secures the ${load.date.split(' ')[0]} window.`, time: 'now' }]);
     pushToast({
       title: `Deal awarded · ${fmt(theirs)}`,
-      body: `${load.from}→${load.to} · ${load.poster} · escrow opened · logged to Ledger`,
+      body: `${load.from}→${load.to} · ${load.poster} · award recorded · payment stays outside the platform · logged to Ledger`,
       tone: 'ok',
       ledgerLink: true,
     });
@@ -214,7 +214,7 @@ export default function DealRoom({ load, onClose }: { load: ExchangeLoad; onClos
                 <div className="rounded-card border border-line-hairline bg-surface-2 p-4">
                   <div className="text-micro uppercase text-text-3">Terms</div>
                   <div className="mt-2 space-y-1.5 text-small text-text-2">
-                    <div>Payment held in Exchange escrow — released on POD ◈</div>
+                    <div>Payment moves outside Fraytline — record the observation once POD is confirmed ◈</div>
                     <div>Rate <span className="font-mono text-data text-text-1">{fmt(theirs)}</span> · margin <span className="font-mono text-data text-ok">+{fmt(theirs - Math.round(suggestion.price.amount * 0.82))}</span></div>
                   </div>
                   <div className="mt-3 flex flex-wrap gap-1.5">

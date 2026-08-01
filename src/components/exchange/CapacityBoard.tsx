@@ -109,7 +109,7 @@ export default function CapacityBoard() {
     setAccepted((a) => ({ ...a, [cap.id]: bid.id }));
     pushToast({
       title: `Accepted ${bid.sym}${bid.amount.toLocaleString()} · ${bid.bidder}`,
-      body: `${cap.from}→${cap.to} · escrow opened · guardrail: documented carrier ✓ · logged to Ledger`,
+      body: `${cap.from}→${cap.to} · award recorded · payment stays outside the platform · guardrail: documented carrier ✓ · logged to Ledger`,
       tone: 'ok',
       ledgerLink: true,
     });

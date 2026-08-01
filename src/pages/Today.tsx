@@ -385,7 +385,7 @@ export default function Today() {
         {section(3, (
           <div>
             <div className="mb-3 flex items-center gap-3">
-              <h2 className="font-display text-h2 text-text-1">Live operations</h2>
+              <h2 className="font-display text-h2 text-text-1">Operations map</h2>
               <div className="ml-auto flex gap-1.5">
                 {(['routes', 'vehicles', 'borders', 'weather'] as const).map((l) => (
                   <button

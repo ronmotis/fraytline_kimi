@@ -14,16 +14,23 @@ Live deployment: **https://fraytline.fraytline.workers.dev**
 
 ## What's inside
 
+Primary navigation follows the Product Delivery Specification's 8 areas (UX-13) —
+see `docs/SPEC_ALIGNMENT.md` for the living spec-traceability tracker.
+
 | Surface | What it demonstrates |
 |---|---|
-| **Today** (`/today`) | Conductor morning brief citing business memory inline, ranked attention queue, live ops map, role-aware lenses |
-| **Movements** (`/movements`) | Universal Movement primitive; flagship Mombasa→Kigali detail with border dossiers, money/FX, parties, exceptions — plus a **"View as: Simple \| Full"** progressive-complexity toggle |
-| **Quotes** (`/quotes`) | Natural-language quote composer; price drafted **from memory** with a "Why this price" reasoning trace; one-click convert-to-movement |
+| **Today** (`/today`) | Conductor morning brief citing business memory inline, ranked attention queue, ops map, role-aware lenses |
+| **Quotes — Orders & Sourcing** (`/quotes`) | Natural-language quote composer; price drafted **from memory** with rule/model explanation cards; one-click convert-to-movement |
+| **Relationship Exchange** (`/exchange`) | Load/capacity boards with memory fit scores, governed bidding with guardrail floor checks, deal room — governed, relationship-based; awards never auto-widen |
+| **Movements** (`/movements`) | Universal Movement primitive; flagship Mombasa→Kigali detail with border dossiers, money/FX (conversions labeled as projections), parties, exceptions — plus a **"View as: Simple \| Full"** progressive-complexity toggle |
 | **Dispatch** (`/dispatch`) | Drag-to-assign with a compatibility verdict engine, fleet gantt, driver manifest with press-and-hold checkpoints |
-| **Memory** (`/memory`) | The **Operator Model**: entity graph, fact stream with confidence + evidence, Confirm / Correct / Forget learning loop, Teach bar |
-| **Autonomy** (`/actions`) | Autonomy dials per workflow, governed approval queue with reasoning traces, guardrail editor, reversible action ledger |
-| **Exchange** (`/exchange`) | Load/capacity boards with memory fit scores, governed bidding with live guardrail floor checks, deal room |
-| **Network** (`/network`) | Multi-tenant exhibit: *Meridian Freight* (multinational) vs *Savannah Haulage* (4 trucks) — same model, revealed depth. Org, people & roles, fleet, partner trust |
+| **Evidence & Documents** (`/evidence`) | Cross-movement readiness workspace: truth states (reported/verified/disputed/stale) with source + time, current invoice-readiness, per-movement drilldown |
+| **Relationships** (`/network`) | Multi-tenant exhibit: *Meridian Freight* (multinational) vs *Savannah Haulage* (4 trucks) — same model, revealed depth. Org, people & roles, fleet, partner trust |
+| **Passports** (`/passport`) | Carrier passport center: claim-by-claim eligibility (never one badge), provisional attestations, expiry, unverified interest never rendered as verified |
+| **Commercial** (`/commercial`) | Invoice package preview with exact-version manifest and named approval, append-only dispute cases, external **payment observations** (Fraytline never moves funds) |
+| **Memory — Insights** (`/memory`) | The **Operator Model**: entity graph, fact stream with confidence + evidence, Confirm / Correct / Forget learning loop, Teach bar |
+| **Autonomy — Insights** (`/actions`) | Autonomy dials per workflow, governed approval queue with reasoning traces, guardrail editor, reversible action ledger |
+| **Administration** (`/settings`, `/audit`) | People & roles with capability summaries, tenant settings, reference data, full action ledger with CSV/JSON export |
 | **Genesis** (`/onboarding`) | Document-ingest → interview → the living model visibly assembles (WebGL Signal Field) |
 
 Multi-tenant switcher and role switcher (Owner / Dispatcher / Finance / Driver /

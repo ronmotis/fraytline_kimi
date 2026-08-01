@@ -207,7 +207,7 @@ function TenantTab() {
         <div className="rounded-card border border-dashed border-line-strong bg-surface-2/40 p-4">
           <div className="text-micro uppercase text-text-3">Export & offboarding</div>
           <p className="mt-1.5 text-caption text-text-3">
-            Not yet wired — full tenant export (objects, events, evidence, open formats) and access revocation land with the CAP-01 build-out. Ledger CSV/JSON export is live under Audit & export.
+            Not yet wired — full tenant export (objects, events, evidence, open formats) and access revocation land with the CAP-01 build-out. Ledger CSV/JSON export is available under Audit & export.
           </p>
         </div>
       </div>
@@ -283,7 +283,7 @@ function AuditTab() {
       <div className="rounded-card border border-line-hairline bg-surface-1 p-4">
         <div className="flex items-center gap-2">
           <ScrollText className="h-4 w-4 text-text-3" />
-          <span className="text-small text-text-1">Ledger & export live in Audit</span>
+          <span className="text-small text-text-1">Ledger & export are in Audit</span>
         </div>
         <p className="mt-1.5 text-caption text-text-2">
           Every action in this workspace — auto, approved, escalated, undone — is written to the append-only ledger
