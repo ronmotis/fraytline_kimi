@@ -228,7 +228,7 @@ export default function DealRoom({ load, onClose }: { load: ExchangeLoad; onClos
                   whileTap={{ scale: 0.98 }}
                   className={cn(
                     'flex w-full items-center justify-center gap-2 rounded-card px-4 py-3.5 text-body-strong transition-colors',
-                    converted ? 'border border-ok/40 bg-ok/10 text-ok' : 'bg-ember text-canvas hover:bg-ember-hi shadow-glow-ember',
+                    converted ? 'border border-ok/40 bg-ok/10 text-ok' : 'bg-ember text-canvas hover:bg-ember-hi',
                   )}
                 >
                   {converted ? 'Materialized as a movement' : 'Convert to movement'}

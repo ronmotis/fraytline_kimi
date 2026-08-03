@@ -6,7 +6,7 @@ module.exports = {
     extend: {
       colors: {
         // Fraytline theme tokens — driven by CSS custom properties so the
-        // fluent (Fluent Ops, default light) and signal (Signal Blue, dark)
+        // light (Fraytline Light, default) and dark (Fraytline Dark)
         // themes switch via [data-theme] on <html>. <alpha-value> keeps /opacity modifiers working.
         canvas: 'rgb(var(--canvas-rgb) / <alpha-value>)',
         'surface-1': 'rgb(var(--surface-1-rgb) / <alpha-value>)',
@@ -71,10 +71,6 @@ module.exports = {
         xs: "calc(var(--radius) - 6px)",
       },
       boxShadow: {
-        'glow-ember': '0 0 24px var(--glow-ember)',
-        'glow-teal': '0 0 24px var(--glow-teal)',
-        'glow-danger': '0 0 20px var(--glow-danger)',
-        'glow-warn': '0 0 16px var(--glow-warn)',
         modal: 'var(--shadow-modal)',
         xs: "0 1px 2px 0 rgb(0 0 0 / 0.05)",
       },

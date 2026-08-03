@@ -138,7 +138,7 @@ export default function AssignBoard({
               className={cn(
                 'relative rounded-card border bg-surface-1 p-4 transition-colors duration-150',
                 canDrag && 'cursor-grab active:cursor-grabbing',
-                preselectId === m.id ? 'border-ember/60 shadow-glow-ember' : 'border-line-hairline hover:border-line-strong',
+                preselectId === m.id ? 'border-ember/60' : 'border-line-hairline hover:border-line-strong',
               )}
             >
               <div className="flex items-center justify-between gap-2">
@@ -262,8 +262,8 @@ export default function AssignBoard({
                 className={cn(
                   'relative rounded-card border bg-surface-1 p-4 transition-colors duration-150',
                   highlight ? 'border-teal/60' : 'border-line-hairline',
-                  activeVerdict?.phase === 'result' && activeVerdict.result?.ok && 'shadow-glow-teal border-teal/60',
-                  activeVerdict?.phase === 'result' && activeVerdict.result && !activeVerdict.result.ok && 'shadow-glow-danger border-danger/60',
+                  activeVerdict?.phase === 'result' && activeVerdict.result?.ok && 'border-teal/60',
+                  activeVerdict?.phase === 'result' && activeVerdict.result && !activeVerdict.result.ok && 'border-danger/60',
                 )}
               >
                 <div className="flex items-center justify-between gap-2">

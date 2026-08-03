@@ -337,7 +337,7 @@ export default function SpineScroller({
                       : cn(
                           'rounded-full border-2',
                           n.status === 'done' && 'border-ember bg-ember',
-                          n.status === 'current' && 'border-ember bg-canvas shadow-glow-ember',
+                          n.status === 'current' && 'border-ember bg-canvas',
                           n.status === 'upcoming' && 'border-line-strong bg-canvas',
                           (n.kind === 'origin' || n.kind === 'destination') && 'h-[17px] w-[17px] -translate-x-[1px]',
                         ),

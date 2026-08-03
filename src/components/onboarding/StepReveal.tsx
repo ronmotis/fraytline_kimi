@@ -246,7 +246,7 @@ export default function StepReveal({
                 className={cn(
                   'relative cursor-pointer rounded-card bg-surface-1/90 p-4 backdrop-blur-sm',
                   'transition-transform duration-300 ease-out-expo',
-                  hovered === i && '-translate-y-1 shadow-glow-teal',
+                  hovered === i && '-translate-y-1',
                 )}
                 onMouseEnter={() => setHovered(i)}
                 onMouseLeave={() => setHovered(null)}

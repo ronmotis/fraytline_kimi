@@ -7,395 +7,106 @@
 @layer base {
   :root {
     /* ============================================================
-       Fraytline theme tokens — DARK: "Brass & Glacier"
-       Enterprise ink-navy, brass = operator action, glacier = intelligence
+       Fraytline Light (default) — quiet neutral grays, M365-grade
+       restraint. One confident Fraytline blue = operator action,
+       teal reserved for intelligence.
        ============================================================ */
-    --canvas: #070d1a;      --canvas-rgb: 7 13 26;
-    --surface-1: #0c1425;   --surface-1-rgb: 12 20 37;
-    --surface-2: #1f2937;   --surface-2-rgb: 31 41 55;
-    --surface-3: #374151;   --surface-3-rgb: 55 65 81;
-    --glass: rgba(10, 16, 32, 0.72);
-    --line-hairline: rgba(148, 163, 184, 0.08);
-    --line-strong: rgba(148, 163, 184, 0.18);
-    --line-rgb: 148 163 184;
-    --text-1: #f1f5f9;      --text-1-rgb: 241 245 249;
-    --text-2: #aab8cc;      --text-2-rgb: 170 184 204;
-    --text-3: #72849c;      --text-3-rgb: 114 132 156;
-    --ember: #d9a23b;       --ember-rgb: 217 162 59;
-    --ember-hi: #e8b95c;    --ember-hi-rgb: 232 185 92;
-    --ember-dim: rgba(217, 162, 59, 0.14);
-    --teal: #7fc2de;        --teal-rgb: 127 194 222;
-    --teal-dim: rgba(79, 168, 206, 0.12);
-    --warn: #d99a26;        --warn-rgb: 217 154 38;
-    --danger: #e05d4d;      --danger-rgb: 224 93 77;
-    --ok: #5cc38f;          --ok-rgb: 92 195 143;
-    --dispute-rgb: 185 138 236;
-    --quote: #94a3b8;       --quote-rgb: 148 163 184;
-    --glow-ember: rgba(217, 162, 59, 0.30);
-    --glow-teal: rgba(79, 168, 206, 0.26);
-    --glow-danger: rgba(224, 93, 77, 0.30);
-    --glow-warn: rgba(217, 154, 38, 0.40);
-    --shadow-modal: 0 24px 80px rgba(0, 0, 0, 0.6);
-    --selection: rgba(79, 168, 206, 0.30);
-
-    /* shadcn/ui compat (mapped onto the dark canvas) */
-    --background: 222 58% 6%;
-    --foreground: 210 33% 96%;
-    --card: 220 52% 8%;
-    --card-foreground: 210 33% 96%;
-    --popover: 220 52% 8%;
-    --popover-foreground: 210 33% 96%;
-    --primary: 39 66% 54%;
-    --primary-foreground: 222 58% 6%;
-    --secondary: 216 28% 17%;
-    --secondary-foreground: 210 33% 96%;
-    --muted: 216 28% 17%;
-    --muted-foreground: 214 21% 60%;
-    --accent: 216 19% 27%;
-    --accent-foreground: 210 33% 96%;
-    --destructive: 8 68% 59%;
-    --destructive-foreground: 210 33% 96%;
-    --border: 214 25% 88%;
-    --input: 214 25% 88%;
-    --ring: 200 60% 68%;
-    --radius: 0.625rem;
-  }
-
-  [data-theme='light'] {
-    /* ============================================================
-       LIGHT: "Flagship Light" — crisp white freight ops,
-       coral = action, royal blue = intelligence
-       ============================================================ */
-    --canvas: #F6F8FC;      --canvas-rgb: 246 248 252;
+    --canvas: #F6F7F9;      --canvas-rgb: 246 247 249;
     --surface-1: #FFFFFF;   --surface-1-rgb: 255 255 255;
-    --surface-2: #EDF1F9;   --surface-2-rgb: 237 241 249;
-    --surface-3: #DFE7F5;   --surface-3-rgb: 223 231 245;
+    --surface-2: #F1F3F6;   --surface-2-rgb: 241 243 246;
+    --surface-3: #E6E9EF;   --surface-3-rgb: 230 233 239;
     --glass: rgba(255, 255, 255, 0.72);
-    --line-hairline: rgba(12, 22, 58, 0.09);
-    --line-strong: rgba(12, 22, 58, 0.19);
-    --line-rgb: 12 22 58;
-    --text-1: #0B1230;      --text-1-rgb: 11 18 48;
-    --text-2: #3C4666;      --text-2-rgb: 60 70 102;
-    --text-3: #7A84A6;      --text-3-rgb: 122 132 166;
-    --ember: #E04A2F;       --ember-rgb: 224 74 47;
-    --ember-hi: #C43E26;    --ember-hi-rgb: 196 62 38;
-    --ember-dim: rgba(224, 74, 47, 0.10);
-    --teal: #3451E0;        --teal-rgb: 52 81 224;
-    --teal-dim: rgba(52, 81, 224, 0.08);
-    --warn: #96640A;        --warn-rgb: 150 100 10;
-    --danger: #B8232F;      --danger-rgb: 184 35 47;
-    --ok: #0F7B4C;          --ok-rgb: 15 123 76;
-    --dispute-rgb: 109 40 217;
-    --quote: #5A6FA8;       --quote-rgb: 90 111 168;
-    --glow-ember: rgba(224, 74, 47, 0.18);
-    --glow-teal: rgba(52, 81, 224, 0.16);
-    --glow-danger: rgba(184, 35, 47, 0.20);
-    --glow-warn: rgba(150, 100, 10, 0.35);
-    --shadow-modal: 0 24px 80px rgba(11, 18, 48, 0.18);
-    --selection: rgba(52, 81, 224, 0.22);
-
-    /* shadcn/ui compat (light) */
-    --background: 220 56% 97%;
-    --foreground: 228 62% 12%;
-    --card: 0 0% 100%;
-    --card-foreground: 228 62% 12%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 228 62% 12%;
-    --primary: 9 73% 53%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 220 43% 95%;
-    --secondary-foreground: 228 62% 12%;
-    --muted: 220 43% 95%;
-    --muted-foreground: 229 21% 56%;
-    --accent: 220 43% 92%;
-    --accent-foreground: 228 62% 12%;
-    --destructive: 355 68% 46%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 220 22% 80%;
-    --input: 220 22% 80%;
-    --ring: 228 72% 54%;
-  }
-
-  [data-theme='fluent'] {
-    /* ============================================================
-       LIGHT: "Fluent Ops" — Microsoft Fluent 2.0 enterprise.
-       Quiet grays, hairline borders, one confident blue = action,
-       Fluent teal = intelligence.
-       ============================================================ */
-    --canvas: #F5F5F5;      --canvas-rgb: 245 245 245;
-    --surface-1: #FFFFFF;   --surface-1-rgb: 255 255 255;
-    --surface-2: #F0F0F0;   --surface-2-rgb: 240 240 240;
-    --surface-3: #E8E8E8;   --surface-3-rgb: 232 232 232;
-    --glass: rgba(255, 255, 255, 0.82);
-    --line-hairline: rgba(0, 0, 0, 0.07);
-    --line-strong: rgba(0, 0, 0, 0.16);
-    --line-rgb: 36 36 36;
-    --text-1: #242424;      --text-1-rgb: 36 36 36;
-    --text-2: #424242;      --text-2-rgb: 66 66 66;
-    --text-3: #707070;      --text-3-rgb: 112 112 112;
+    --line-hairline: rgba(27, 39, 63, 0.08);
+    --line-strong: rgba(27, 39, 63, 0.16);
+    --line-rgb: 27 39 63;
+    --text-1: #1C2330;      --text-1-rgb: 28 35 48;
+    --text-2: #49536A;      --text-2-rgb: 73 83 106;
+    --text-3: #7A8499;      --text-3-rgb: 122 132 153;
     --ember: #0F6CBD;       --ember-rgb: 15 108 189;
     --ember-hi: #115EA3;    --ember-hi-rgb: 17 94 163;
     --ember-dim: rgba(15, 108, 189, 0.09);
-    --teal: #038387;        --teal-rgb: 3 131 135;
-    --teal-dim: rgba(3, 131, 135, 0.10);
-    --warn: #CA5010;        --warn-rgb: 202 80 16;
-    --danger: #D13438;      --danger-rgb: 209 52 56;
+    --teal: #0E7C86;        --teal-rgb: 14 124 134;
+    --teal-dim: rgba(14, 124, 134, 0.10);
+    --warn: #B45309;        --warn-rgb: 180 83 9;
+    --danger: #C42B1C;      --danger-rgb: 196 43 28;
     --ok: #107C10;          --ok-rgb: 16 124 16;
-    --dispute-rgb: 92 46 145;
+    --dispute-rgb: 107 33 168;
     --quote: #5B5FC7;       --quote-rgb: 91 95 199;
-    --glow-ember: rgba(15, 108, 189, 0.18);
-    --glow-teal: rgba(3, 131, 135, 0.16);
-    --glow-danger: rgba(209, 52, 56, 0.20);
-    --glow-warn: rgba(202, 80, 16, 0.35);
-    --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.16);
+    --shadow-modal: 0 16px 48px rgba(27, 39, 63, 0.14);
     --selection: rgba(15, 108, 189, 0.22);
 
-    /* shadcn/ui compat (fluent light) */
-    --background: 0 0% 96%;
-    --foreground: 0 0% 14%;
+    /* shadcn/ui compat (light) */
+    --background: 220 20% 97%;
+    --foreground: 219 26% 15%;
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 14%;
+    --card-foreground: 219 26% 15%;
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 14%;
-    --primary: 208 83% 40%;
+    --popover-foreground: 219 26% 15%;
+    --primary: 208 85% 40%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 0 0% 94%;
-    --secondary-foreground: 0 0% 14%;
-    --muted: 0 0% 94%;
-    --muted-foreground: 0 0% 44%;
-    --accent: 0 0% 91%;
-    --accent-foreground: 0 0% 14%;
-    --destructive: 359 64% 51%;
+    --secondary: 216 22% 96%;
+    --secondary-foreground: 219 26% 15%;
+    --muted: 216 22% 96%;
+    --muted-foreground: 220 13% 54%;
+    --accent: 219 22% 92%;
+    --accent-foreground: 219 26% 15%;
+    --destructive: 5 75% 44%;
     --destructive-foreground: 0 0% 100%;
-    --border: 0 0% 86%;
-    --input: 0 0% 86%;
-    --ring: 183 96% 27%;
+    --border: 220 13% 88%;
+    --input: 220 13% 88%;
+    --ring: 208 85% 40%;
+    --radius: 0.625rem;
   }
 
-  [data-theme='noir'] {
+  [data-theme='dark'] {
     /* ============================================================
-       DARK: "Noir Studio" — designer-envy monochrome.
-       Near-black canvas, hairline white borders, INVERTED WHITE
-       primary action, violet = intelligence.
+       Fraytline Dark — desaturated blue-slate, electric azure
+       action, cyan intelligence (UX-11 dark guidance).
        ============================================================ */
-    --canvas: #0A0A0B;      --canvas-rgb: 10 10 11;
-    --surface-1: #111113;   --surface-1-rgb: 17 17 19;
-    --surface-2: #1A1A1F;   --surface-2-rgb: 26 26 31;
-    --surface-3: #26262D;   --surface-3-rgb: 38 38 45;
-    --glass: rgba(17, 17, 19, 0.74);
-    --line-hairline: rgba(255, 255, 255, 0.07);
-    --line-strong: rgba(255, 255, 255, 0.16);
-    --line-rgb: 255 255 255;
-    --text-1: #FAFAFA;      --text-1-rgb: 250 250 250;
-    --text-2: #A1A1AA;      --text-2-rgb: 161 161 170;
-    --text-3: #5C5C66;      --text-3-rgb: 92 92 102;
-    --ember: #FAFAFA;       --ember-rgb: 250 250 250;
-    --ember-hi: #D4D4D8;    --ember-hi-rgb: 212 212 216;
-    --ember-dim: rgba(250, 250, 250, 0.08);
-    --teal: #8E7CF0;        --teal-rgb: 142 124 240;
-    --teal-dim: rgba(142, 124, 240, 0.14);
-    --warn: #FFB224;        --warn-rgb: 255 178 36;
-    --danger: #E5484D;      --danger-rgb: 229 72 77;
-    --ok: #46A758;          --ok-rgb: 70 167 88;
-    --dispute-rgb: 210 121 228;
-    --quote: #7C8CF8;       --quote-rgb: 124 140 248;
-    --glow-ember: rgba(250, 250, 250, 0.14);
-    --glow-teal: rgba(142, 124, 240, 0.30);
-    --glow-danger: rgba(229, 72, 77, 0.30);
-    --glow-warn: rgba(255, 178, 36, 0.40);
-    --shadow-modal: 0 24px 80px rgba(0, 0, 0, 0.7);
-    --selection: rgba(142, 124, 240, 0.35);
+    --canvas: #0D1526;      --canvas-rgb: 13 21 38;
+    --surface-1: #121C31;   --surface-1-rgb: 18 28 49;
+    --surface-2: #1A2740;   --surface-2-rgb: 26 39 64;
+    --surface-3: #243350;   --surface-3-rgb: 36 51 80;
+    --glass: rgba(18, 28, 49, 0.72);
+    --line-hairline: rgba(148, 163, 184, 0.10);
+    --line-strong: rgba(148, 163, 184, 0.20);
+    --line-rgb: 148 163 184;
+    --text-1: #EDF1F8;      --text-1-rgb: 237 241 248;
+    --text-2: #A8B4C8;      --text-2-rgb: 168 180 200;
+    --text-3: #748199;      --text-3-rgb: 116 129 153;
+    --ember: #3E8FE0;       --ember-rgb: 62 143 224;
+    --ember-hi: #5EA3EC;    --ember-hi-rgb: 94 163 236;
+    --ember-dim: rgba(62, 143, 224, 0.14);
+    --teal: #4CC3D9;        --teal-rgb: 76 195 217;
+    --teal-dim: rgba(76, 195, 217, 0.12);
+    --warn: #D99A26;        --warn-rgb: 217 154 38;
+    --danger: #E05D4D;      --danger-rgb: 224 93 77;
+    --ok: #5CC38F;          --ok-rgb: 92 195 143;
+    --dispute-rgb: 185 140 232;
+    --quote: #94A3B8;       --quote-rgb: 148 163 184;
+    --shadow-modal: 0 16px 48px rgba(0, 0, 0, 0.5);
+    --selection: rgba(62, 143, 224, 0.32);
 
-    /* shadcn/ui compat (noir dark) */
-    --background: 240 6% 4%;
-    --foreground: 0 0% 98%;
-    --card: 240 6% 7%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 6% 7%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 6% 4%;
-    --secondary: 240 4% 10%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 4% 10%;
-    --muted-foreground: 240 4% 65%;
-    --accent: 240 4% 15%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 358 75% 59%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 90%;
-    --input: 0 0% 90%;
-    --ring: 250 76% 71%;
-  }
-
-  [data-theme='harbor'] {
-    /* ============================================================
-       LIGHT: "Harbor Ops" — the Fraytline palette.
-       Deep Navy text, Operational Blue intelligence, Fraytline
-       Orange reserved for operator action (navy text on the
-       button for AA contrast).
-       ============================================================ */
-    --canvas: #F4F7F9;      --canvas-rgb: 244 247 249;
-    --surface-1: #FFFFFF;   --surface-1-rgb: 255 255 255;
-    --surface-2: #E9EFF4;   --surface-2-rgb: 233 239 244;
-    --surface-3: #D8E2EB;   --surface-3-rgb: 216 226 235;
-    --glass: rgba(255, 255, 255, 0.76);
-    --line-hairline: rgba(7, 21, 34, 0.09);
-    --line-strong: rgba(7, 21, 34, 0.20);
-    --line-rgb: 7 21 34;
-    --text-1: #071522;      --text-1-rgb: 7 21 34;
-    --text-2: #123B5D;      --text-2-rgb: 18 59 93;
-    --text-3: #5A7186;      --text-3-rgb: 90 113 134;
-    --ember: #FF7A1A;       --ember-rgb: 255 122 26;
-    --ember-hi: #F06500;    --ember-hi-rgb: 240 101 0;
-    --ember-dim: rgba(255, 122, 26, 0.10);
-    --teal: #123B5D;        --teal-rgb: 18 59 93;
-    --teal-dim: rgba(18, 59, 93, 0.09);
-    --warn: #C77414;        --warn-rgb: 199 116 20;
-    --danger: #E34F4F;      --danger-rgb: 227 79 79;
-    --ok: #17A673;          --ok-rgb: 23 166 115;
-    --dispute-rgb: 126 34 206;
-    --quote: #54708C;       --quote-rgb: 84 112 140;
-    --glow-ember: rgba(255, 122, 26, 0.22);
-    --glow-teal: rgba(18, 59, 93, 0.18);
-    --glow-danger: rgba(227, 79, 79, 0.20);
-    --glow-warn: rgba(199, 116, 20, 0.35);
-    --shadow-modal: 0 24px 80px rgba(7, 21, 34, 0.20);
-    --selection: rgba(255, 122, 26, 0.22);
-
-    /* shadcn/ui compat (harbor light) */
-    --background: 204 33% 97%;
-    --foreground: 209 65% 8%;
-    --card: 0 0% 100%;
-    --card-foreground: 209 65% 8%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 209 65% 8%;
-    --primary: 26 100% 55%;
-    --primary-foreground: 209 65% 8%;
-    --secondary: 205 33% 94%;
-    --secondary-foreground: 209 65% 8%;
-    --muted: 205 33% 94%;
-    --muted-foreground: 210 19% 44%;
-    --accent: 205 30% 90%;
-    --accent-foreground: 209 65% 8%;
-    --destructive: 0 74% 60%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 206 25% 85%;
-    --input: 206 25% 85%;
-    --ring: 209 68% 23%;
-  }
-
-  [data-theme='hmidnight'] {
-    /* ============================================================
-       DARK: "Harbor Midnight" — the Fraytline palette after dark.
-       Deep Navy canvas, Canvas off-white text, Fraytline Orange
-       action (navy on button, AA), Confirmed/Critical verbatim,
-       Operational Blue brightened for the intelligence voice.
-       ============================================================ */
-    --canvas: #071522;      --canvas-rgb: 7 21 34;
-    --surface-1: #0C2033;   --surface-1-rgb: 12 32 51;
-    --surface-2: #12293F;   --surface-2-rgb: 18 41 63;
-    --surface-3: #1C3D5A;   --surface-3-rgb: 28 61 90;
-    --glass: rgba(7, 21, 34, 0.72);
-    --line-hairline: rgba(148, 180, 209, 0.09);
-    --line-strong: rgba(148, 180, 209, 0.20);
-    --line-rgb: 148 180 209;
-    --text-1: #F4F7F9;      --text-1-rgb: 244 247 249;
-    --text-2: #A3B8C8;      --text-2-rgb: 163 184 200;
-    --text-3: #5F7A90;      --text-3-rgb: 95 122 144;
-    --ember: #FF7A1A;       --ember-rgb: 255 122 26;
-    --ember-hi: #FF8F3D;    --ember-hi-rgb: 255 143 61;
-    --ember-dim: rgba(255, 122, 26, 0.14);
-    --teal: #4F93CE;        --teal-rgb: 79 147 206;
-    --teal-dim: rgba(79, 147, 206, 0.13);
-    --warn: #E8A33D;        --warn-rgb: 232 163 61;
-    --danger: #E34F4F;      --danger-rgb: 227 79 79;
-    --ok: #17A673;          --ok-rgb: 23 166 115;
-    --dispute-rgb: 192 132 252;
-    --quote: #6E93B5;       --quote-rgb: 110 147 181;
-    --glow-ember: rgba(255, 122, 26, 0.25);
-    --glow-teal: rgba(79, 147, 206, 0.22);
-    --glow-danger: rgba(227, 79, 79, 0.30);
-    --glow-warn: rgba(232, 163, 61, 0.40);
-    --shadow-modal: 0 24px 80px rgba(0, 0, 0, 0.55);
-    --selection: rgba(255, 122, 26, 0.28);
-
-    /* shadcn/ui compat (harbor midnight) */
-    --background: 209 65% 8%;
-    --foreground: 204 33% 97%;
-    --card: 209 62% 12%;
-    --card-foreground: 204 33% 97%;
-    --popover: 209 62% 12%;
-    --popover-foreground: 204 33% 97%;
-    --primary: 26 100% 55%;
-    --primary-foreground: 209 65% 8%;
-    --secondary: 210 55% 16%;
-    --secondary-foreground: 204 33% 97%;
-    --muted: 210 55% 16%;
-    --muted-foreground: 206 29% 71%;
-    --accent: 208 53% 24%;
-    --accent-foreground: 204 33% 97%;
-    --destructive: 0 74% 60%;
-    --destructive-foreground: 204 33% 97%;
-    --border: 204 34% 70%;
-    --input: 204 34% 70%;
-    --ring: 205 55% 59%;
-  }
-
-  [data-theme='signal'] {
-    /* ============================================================
-       DARK: "Signal Blue" — azure ops-platform register.
-       Desaturated blue-slate canvas, one electric azure action,
-       cyan intelligence. Mission-control software.
-       ============================================================ */
-    --canvas: #0F141E;      --canvas-rgb: 15 20 30;
-    --surface-1: #161D2A;   --surface-1-rgb: 22 29 42;
-    --surface-2: #1C2534;   --surface-2-rgb: 28 37 52;
-    --surface-3: #273349;   --surface-3-rgb: 39 51 73;
-    --glass: rgba(15, 20, 30, 0.74);
-    --line-hairline: rgba(157, 172, 195, 0.08);
-    --line-strong: rgba(157, 172, 195, 0.18);
-    --line-rgb: 157 172 195;
-    --text-1: #E9EEF6;      --text-1-rgb: 233 238 246;
-    --text-2: #9DACC3;      --text-2-rgb: 157 172 195;
-    --text-3: #64748C;      --text-3-rgb: 100 116 140;
-    --ember: #2F81F7;       --ember-rgb: 47 129 247;
-    --ember-hi: #1F6FEB;    --ember-hi-rgb: 31 111 235;
-    --ember-dim: rgba(47, 129, 247, 0.13);
-    --teal: #39C5F0;        --teal-rgb: 57 197 240;
-    --teal-dim: rgba(57, 197, 240, 0.12);
-    --warn: #E3B341;        --warn-rgb: 227 179 65;
-    --danger: #F85149;      --danger-rgb: 248 81 73;
-    --ok: #3FB950;          --ok-rgb: 63 185 80;
-    --dispute-rgb: 183 148 244;
-    --quote: #8B9CF0;       --quote-rgb: 139 156 240;
-    --glow-ember: rgba(47, 129, 247, 0.25);
-    --glow-teal: rgba(57, 197, 240, 0.20);
-    --glow-danger: rgba(248, 81, 73, 0.30);
-    --glow-warn: rgba(227, 179, 65, 0.40);
-    --shadow-modal: 0 24px 80px rgba(0, 0, 0, 0.6);
-    --selection: rgba(47, 129, 247, 0.32);
-
-    /* shadcn/ui compat (signal blue) */
-    --background: 220 33% 9%;
-    --foreground: 216 33% 96%;
-    --card: 219 32% 13%;
-    --card-foreground: 216 33% 96%;
-    --popover: 219 32% 13%;
-    --popover-foreground: 216 33% 96%;
-    --primary: 215 93% 58%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 213 30% 16%;
-    --secondary-foreground: 216 33% 96%;
-    --muted: 213 30% 16%;
-    --muted-foreground: 214 24% 69%;
-    --accent: 216 30% 22%;
-    --accent-foreground: 216 33% 96%;
-    --destructive: 3 92% 63%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 216 24% 69%;
-    --input: 216 24% 69%;
-    --ring: 194 86% 58%;
+    /* shadcn/ui compat (dark) */
+    --background: 221 49% 10%;
+    --foreground: 218 45% 95%;
+    --card: 221 46% 13%;
+    --card-foreground: 218 45% 95%;
+    --popover: 221 46% 13%;
+    --popover-foreground: 218 45% 95%;
+    --primary: 210 72% 56%;
+    --primary-foreground: 221 49% 10%;
+    --secondary: 220 42% 18%;
+    --secondary-foreground: 218 45% 95%;
+    --muted: 220 42% 18%;
+    --muted-foreground: 219 15% 53%;
+    --accent: 219 38% 23%;
+    --accent-foreground: 218 45% 95%;
+    --destructive: 7 70% 59%;
+    --destructive-foreground: 218 45% 95%;
+    --border: 217 25% 80%;
+    --input: 217 25% 80%;
+    --ring: 210 72% 56%;
   }
 
   * {
@@ -403,16 +114,9 @@
   }
 
   html {
-    color-scheme: dark;
-  }
-  [data-theme='light'],
-  [data-theme='fluent'],
-  [data-theme='harbor'] {
     color-scheme: light;
   }
-  [data-theme='noir'],
-  [data-theme='hmidnight'],
-  [data-theme='signal'] {
+  [data-theme='dark'] {
     color-scheme: dark;
   }
 
@@ -461,26 +165,6 @@
   * {
     scrollbar-width: thin;
     scrollbar-color: var(--surface-3) transparent;
-  }
-
-  /* film grain over large surfaces */
-  .grain::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: 60;
-    pointer-events: none;
-    background-image: url('/noise-texture.png');
-    background-repeat: repeat;
-    background-size: 256px 256px;
-    opacity: 0.04;
-    mix-blend-mode: overlay;
-  }
-  [data-theme='light'] .grain::before,
-  [data-theme='fluent'] .grain::before,
-  [data-theme='harbor'] .grain::before {
-    opacity: 0.05;
-    mix-blend-mode: multiply;
   }
 
   /* glass overlay surface */

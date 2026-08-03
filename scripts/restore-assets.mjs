@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * restore-assets.mjs — fetches the binary image assets (8 PNGs) into public/.
+ * restore-assets.mjs — fetches the binary image assets (7 PNGs) into public/.
  *
  * The GitHub mirror of this repo is pushed via a text-only API, so the PNGs
  * travel separately: they are downloaded from the live Cloudflare deployment.
@@ -20,7 +20,6 @@ const FILES = [
   'avatar-joseph.png',
   'avatar-kwabena.png',
   'avatar-wanjiru.png',
-  'noise-texture.png',
   'signal-field-fallback.png',
 ];
 

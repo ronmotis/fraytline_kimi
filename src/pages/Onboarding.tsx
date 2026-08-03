@@ -90,7 +90,7 @@ export default function Onboarding() {
   };
 
   return (
-    <div className="grain relative min-h-[100dvh] overflow-x-clip bg-canvas">
+    <div className="relative min-h-[100dvh] overflow-x-clip bg-canvas">
       <SignalField control={control} />
 
       {/* Fraytline mark, top-left, 60% opacity */}

@@ -73,7 +73,7 @@ type HistoryEntry = { qIndex: number; values: string[] } | { qIndex: number; ski
 function ConductorBubble({ text, animate }: { text: string; animate?: boolean }) {
   return (
     <div className="flex items-start gap-3">
-      <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-teal shadow-glow-teal" />
+      <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-teal" />
       <div className="max-w-[560px] rounded-panel border border-line-hairline bg-surface-1 px-4 py-3 text-body text-text-1">
         {animate ? <WordReveal text={text} stagger={0.01} /> : text}
       </div>

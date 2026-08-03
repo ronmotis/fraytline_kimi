@@ -202,7 +202,7 @@ const canAssign = useStore((s) => s.can('assign'));
                         style={{ left: `${left}%` }}
                         className={cn(
                           'absolute top-1/2 h-[7px] w-[7px] -translate-x-1/2 -translate-y-1/2 rounded-full border',
-                          passed ? 'border-ember bg-ember' : m.status === 'current' ? 'border-ember bg-canvas shadow-glow-ember' : 'border-line-strong bg-canvas',
+                          passed ? 'border-ember bg-ember' : m.status === 'current' ? 'border-ember bg-canvas' : 'border-line-strong bg-canvas',
                         )}
                         title={m.label}
                       />

@@ -465,7 +465,7 @@ export default function Layout() {
   if (!sessionUserId) return <Navigate to="/login" replace />;
 
   return (
-    <div className="grain min-h-[100dvh] bg-canvas text-text-1">
+    <div className="min-h-[100dvh] bg-canvas text-text-1">
       <TopBar />
       <LeftRail />
       <ConductorDock />

@@ -86,7 +86,7 @@ export default function PipelineBoard({
               transition={{ delay: ci * 0.1, duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
               className={cn(
                 'min-h-[220px] rounded-panel border bg-surface-1/60 p-3 transition-colors duration-150',
-                highlighted ? 'border-teal/60 shadow-glow-teal' : 'border-line-hairline',
+                highlighted ? 'border-teal/60' : 'border-line-hairline',
               )}
             >
               <div className="mb-3 flex items-baseline justify-between gap-2 px-1">

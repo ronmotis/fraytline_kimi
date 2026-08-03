@@ -45,7 +45,7 @@ export default function ProgressRail({ step }: { step: number }) {
               <span
                 className={cn(
                   'flex h-3.5 w-3.5 items-center justify-center rounded-full',
-                  current && 'bg-ember shadow-glow-ember',
+                  current && 'bg-ember',
                   done && 'bg-teal-dim',
                   !done && !current && 'border border-line-strong',
                 )}

@@ -30,7 +30,7 @@ Legend: ☐ pending · ◐ in progress · ☑ done · — not applicable this ro
 
 | Item | Spec refs | Status |
 |---|---|---|
-| Shared TruthBadge/StateLabel set for 7 state families (color + icon + text) | UX-12, DATA-09 | ☑ (`src/components/StateLabel.tsx` — 7 families, icon+label+source+time; new `dispute` token in all 7 themes) |
+| Shared TruthBadge/StateLabel set for 7 state families (color + icon + text) | UX-12, DATA-09 | ☑ (`src/components/StateLabel.tsx` — 7 families, icon+label+source+time; `dispute` token present in both themes) |
 | Seed data carries truth state, source, observed/updated time, freshness | UX-23, DATA-09/10 | ☑ (optional `truth`/`source`/`observedAt`/`updatedAt` on Milestone/MoneyEvent/Doc; populated for MR-2481, partial MR-2483 & SV-104 — incl. reported/disputed/stale examples) |
 | Explanation cards: recommendation, facts/rules, missing evidence, confidence, approval, feedback; rule vs model vs human distinguished | UX-25, CAP-17 | ☑ (`src/components/ExplanationCard.tsx` with origin tag; adopted in QuoteComposer "Why this price" — model card for memory price, rule card for guardrail) |
 | Empty/unknown vocabulary: Not provided / Not authorized / Unavailable / Stale / Not applicable / Needs review | UX-24 | ☑ (`tone` prop on EmptyState with spec-exact wording; applied in RailTabs Docs/Money/Exceptions empty states) |
@@ -40,10 +40,10 @@ Legend: ☐ pending · ◐ in progress · ☑ done · — not applicable this ro
 
 | Item | Spec refs | Status |
 |---|---|---|
-| Azure/M365 enterprise register: quiet grays, hairline borders, one Fraytline blue, teal for intelligence, orange sparing | UX-11 | ☑ (`fluent` now the default theme; `signal` the dark counterpart. Both blocks already on-register: fluent = neutral grays + `#0F6CBD` action + Fluent teal intelligence; signal = blue-slate + `#2F81F7` azure + cyan. Teal-discipline sweep: 5 plain-selection misuses moved from teal → ember — ThemeToggle/TenantSwitcher/RoleSwitcher active checks, Quotes channel picker, PeopleTab invite-role picker) |
-| Calm dense layouts; grouping over card sprawl; tables/side panels/command bars | UX-11, UX-14 | ☑ (light pass — only one egregious decorative shadow on routine cards: PeopleTab role-list hover lift+teal-glow downgraded to hairline border hover. All other `shadow-modal` uses are dropdowns/modals/toasts where elevation is correct; `shadow-glow-ember` reserved for primary CTAs) |
+| Azure/M365 enterprise register: quiet grays, hairline borders, one Fraytline blue, teal for intelligence, orange sparing | UX-11 | ☑ (2-theme professional system: `light` (Fraytline Light, default) = neutral grays + `#0F6CBD` Fraytline blue action + `#0E7C86` teal intelligence; `dark` (Fraytline Dark) = blue-slate + `#3E8FE0` azure action + cyan intelligence. Effects stripped: grain overlay removed, all `shadow-glow-*` deleted — hairline borders carry separation. Teal-discipline sweep: 5 plain-selection misuses moved from teal → ember — ThemeToggle/TenantSwitcher/RoleSwitcher active checks, Quotes channel picker, PeopleTab invite-role picker) |
+| Calm dense layouts; grouping over card sprawl; tables/side panels/command bars | UX-11, UX-14 | ☑ (light pass — only one egregious decorative shadow on routine cards: PeopleTab role-list hover lift+teal-glow downgraded to hairline border hover. All `shadow-modal` uses are dropdowns/modals/toasts where elevation is correct; glow shadows removed entirely) |
 | Consistent status grammar across Today/Movements/Dispatch/Exchange | UX-12 | ☑ (StateLabel adopted in RailTabs/SpineScroller/QuoteComposer; StatusPill `Booked` moved off teal to blue operational family — teal is intelligence-only) |
-| Light theme complete; dark mode only if already present | UX-11 | ☑ (light `fluent` is default via `getTheme()` fallback + `index.html` boot script; `toggleTheme()` flips fluent ↔ signal; all 7 themes retained, picker lists fluent/signal first) |
+| Light theme complete; dark mode only if already present | UX-11 | ☑ (Fraytline Light is default via `getTheme()` fallback + `index.html` boot script; storage key bumped to `fraytline-theme-v2` (old 7-theme ids not migrated — everyone lands on Light once); `toggleTheme()` flips light ↔ dark via a single Sun/Moon button; only the 2 professional themes retained) |
 
 ## Phase 4 — Missing surfaces
 

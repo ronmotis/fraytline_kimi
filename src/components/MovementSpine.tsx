@@ -51,7 +51,7 @@ export default function MovementSpine({ movement, className }: { movement: Movem
                 className={cn(
                   'absolute -left-6 top-1 h-[15px] w-[15px] rounded-full border-2',
                   n.status === 'done' && 'border-ember bg-ember',
-                  n.status === 'current' && 'border-ember bg-canvas shadow-glow-ember',
+                  n.status === 'current' && 'border-ember bg-canvas',
                   n.status === 'upcoming' && 'border-line-strong bg-canvas',
                 )}
               />

@@ -22,7 +22,7 @@ export default function Login() {
   };
 
   return (
-    <div className="grain flex min-h-[100dvh] items-center justify-center bg-canvas px-6 text-text-1">
+    <div className="flex min-h-[100dvh] items-center justify-center bg-canvas px-6 text-text-1">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}

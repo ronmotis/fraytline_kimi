@@ -265,7 +265,7 @@ export default function QuoteComposer({
                   onChange={(e) => setText(e.target.value)}
                   rows={3}
                   placeholder="12t general cargo, Nairobi → Kampala, pickup Tuesday, for Bidco"
-                  className="mt-2 w-full resize-none rounded-card border border-line-hairline bg-surface-2 p-4 font-display text-h3 text-text-1 placeholder:text-text-3 focus:border-teal focus:shadow-glow-teal focus:outline-none"
+                  className="mt-2 w-full resize-none rounded-card border border-line-hairline bg-surface-2 p-4 font-display text-h3 text-text-1 placeholder:text-text-3 focus:border-teal focus:outline-none"
                 />
 
                 <div className="mt-3 min-h-[28px]">
@@ -414,7 +414,7 @@ export default function QuoteComposer({
                         <div className="relative h-1.5 rounded-full bg-surface-3">
                           <div className="absolute inset-y-0 rounded-full bg-teal/25" style={{ left: `${avgPct - 4}%`, width: '8%' }} />
                           <motion.div
-                            className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-canvas bg-ember shadow-glow-ember"
+                            className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-canvas bg-ember"
                             animate={{ left: `${markerPct}%` }}
                             transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                           />

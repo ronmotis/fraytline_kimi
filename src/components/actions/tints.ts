@@ -1,6 +1,6 @@
 // Tinted surfaces as inline styles (design.md §3 tones at 10–14% fill / ~30% border).
 // Values are computed from the live CSS theme variables, so they follow the
-// dark (Brass & Glacier) / light (Flagship Light) switch automatically.
+// Fraytline Light / Fraytline Dark switch automatically.
 import type { CSSProperties } from 'react';
 import { trgb } from '@/lib/theme';
 

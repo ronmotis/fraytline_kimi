@@ -237,7 +237,7 @@ export default function QuoteDrawer({
                 >
                   <button
                     onClick={startConvert}
-                    className="flex w-full items-center justify-center gap-2 rounded-card bg-ember px-4 py-3.5 text-body-strong text-canvas shadow-glow-ember transition-colors hover:bg-ember-hi"
+                    className="flex w-full items-center justify-center gap-2 rounded-card bg-ember px-4 py-3.5 text-body-strong text-canvas transition-colors hover:bg-ember-hi"
                   >
                     Convert to movement <ArrowRight className="h-4 w-4" />
                   </button>
