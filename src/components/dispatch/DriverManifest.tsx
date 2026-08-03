@@ -227,9 +227,6 @@ export default function DriverManifest() {
             return (
               <motion.div
                 key={ms.id}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.16 + i * 0.08, duration: 0.3, ease: EASE }}
                 className={cn(
                   'rounded-card border p-3',
                   done ? 'border-ok/25 bg-ok/5' : isActive ? 'border-ember/40 bg-ember-dim/40' : 'border-line-hairline bg-surface-2/50 opacity-60',

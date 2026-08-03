@@ -180,12 +180,9 @@ function DocsTab({
       </div>
 
       <div className="space-y-1.5">
-        {docs.map((d, i) => (
+        {docs.map((d) => (
           <motion.div
             key={d.id}
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: i * 0.05, duration: 0.24, ease: EASE }}
             className="flex items-center justify-between gap-2 rounded-card border border-line-hairline bg-surface-2/50 px-2.5 py-1.5"
           >
             <span className={cn(d.status === 'expiring' && 'animate-pulse-dot-slow rounded-chip')}>
@@ -351,15 +348,12 @@ function MoneyTab({ movement }: { movement: Movement }) {
         {movement.moneyEvents.length === 0 && (
           <EmptyState tone="not-provided" compact body="No money events recorded — nothing observed externally for this movement yet." />
         )}
-        {movement.moneyEvents.map((ev, i) => {
+        {movement.moneyEvents.map((ev) => {
           const Icon = KIND_ICON[ev.kind];
           const isPaid = paid[ev.id] || ev.status === 'done';
           return (
             <motion.div
               key={ev.id}
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.05, duration: 0.24, ease: EASE }}
               className="flex items-center gap-2.5 rounded-card border border-line-hairline bg-surface-2/50 px-2.5 py-2"
             >
               <Icon className={cn('h-3.5 w-3.5 shrink-0', isPaid ? 'text-ok' : 'text-warn')} />
@@ -493,15 +487,12 @@ function PartiesTab({ movement, portal }: { movement: Movement; portal?: boolean
   return (
     <div className="space-y-4">
       <div className="space-y-2">
-        {movement.parties.map((p, i) => {
+        {movement.parties.map((p) => {
           const avatar = avatarFor(p);
           const isPartner = p.role === 'partner';
           return (
             <motion.div
               key={`${p.name}-${p.role}`}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.06, duration: 0.3, ease: EASE }}
               className="flex items-center gap-3 rounded-card border border-line-hairline bg-surface-2/50 p-3"
             >
               {avatar ? (
@@ -541,21 +532,18 @@ function PartiesTab({ movement, portal }: { movement: Movement; portal?: boolean
         </div>
       )}
 
-      {/* responsibility timeline — who bears risk per segment; draws left→right 700ms */}
+      {/* responsibility timeline — who bears risk per segment */}
       {hasPartnerLeg && (
         <div>
           <div className="mb-1.5 text-micro uppercase text-text-3">Responsibility · risk per segment</div>
           <div className="flex h-3 overflow-hidden rounded-full bg-surface-3">
-            {movement.legs.map((leg, i) => {
+            {movement.legs.map((leg) => {
               const total = movement.legs.reduce((s, l) => s + (l.distanceKm ?? 1), 0);
               const pct = ((leg.distanceKm ?? 1) / total) * 100;
               return (
-                <motion.div
+                <div
                   key={leg.id}
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: 1 }}
-                  transition={{ duration: 0.7, delay: i * 0.12, ease: EASE }}
-                  style={{ width: `${pct}%`, transformOrigin: 'left center' }}
+                  style={{ width: `${pct}%` }}
                   className={cn('h-full', leg.partnerName ? 'bg-teal' : 'bg-ember')}
                   title={`${leg.from} → ${leg.to} · ${leg.partnerName ?? tenant.name}`}
                 />

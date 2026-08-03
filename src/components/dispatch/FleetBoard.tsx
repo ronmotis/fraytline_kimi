@@ -7,8 +7,6 @@ import { useStore, useActiveTenant, fmtMoney } from '@/store';
 import type { FleetUnit } from '@/store';
 import { cn } from '@/lib/utils';
 
-const EASE = [0.16, 1, 0.3, 1] as [number, number, number, number];
-
 const STATUS_LABEL: Record<FleetUnit['status'], { label: string; cls: string }> = {
   'en-route': { label: 'en route', cls: 'bg-teal-dim text-teal border-teal/30' },
   available: { label: 'available', cls: 'bg-ok/10 text-ok border-ok/30' },
@@ -88,7 +86,7 @@ export default function FleetBoard() {
           <span className="text-right">Actions</span>
         </div>
         <div className="divide-y divide-line-hairline">
-          {fleet.map((v, i) => {
+          {fleet.map((v) => {
             const d = driverOf(v);
             const job = activeJob(v);
             const st = STATUS_LABEL[v.status];
@@ -96,9 +94,6 @@ export default function FleetBoard() {
             return (
               <motion.div
                 key={v.id}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.05, duration: 0.3, ease: EASE }}
                 className="grid grid-cols-2 items-center gap-3 px-4 py-3 lg:grid-cols-[120px_1fr_130px_1.2fr_110px_110px_150px]"
               >
                 {/* unit */}

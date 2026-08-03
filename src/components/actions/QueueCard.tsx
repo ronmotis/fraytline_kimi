@@ -39,7 +39,6 @@ function draftMessage(action: ApprovalAction, tenantName: string): string {
  *  with reject-reason chips and learning toasts. Executes real store mutations. */
 export default function QueueCard({
   action,
-  index,
   canAct,
   blockNote,
 }: {
@@ -107,10 +106,8 @@ export default function QueueCard({
   return (
     <motion.div
       layout="position"
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, height: 0, marginBottom: 0, transition: { duration: 0.24, delay: 0 } }}
-      transition={{ delay: index * 0.08, duration: 0.4, ease: EASE }}
+      transition={{ duration: 0.3, ease: EASE }}
       className="relative mb-3 overflow-hidden rounded-card border border-line-hairline bg-surface-1 p-4"
     >
       {/* Materialize checkmark state */}

@@ -255,16 +255,13 @@ export default function GuardrailEditor() {
           ))}
         </AnimatePresence>
 
-        {policies.map((p, i) => {
+        {policies.map((p) => {
           const enabled = isEnabled(p);
           const hard = p.kind === 'block';
           const meta = EDITABLE_PARAM[p.kind];
           return (
             <motion.div
               key={p.id}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.15 + i * 0.06, duration: 0.4, ease: EASE }}
               className={cn(
                 'rounded-card border border-line-hairline bg-surface-1 p-4',
                 hard && 'border-l-2 border-l-danger',

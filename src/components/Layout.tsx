@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Navigate, NavLink, useLocation, useNavigate, useOutlet } from 'react-router';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
   LayoutDashboard, Route as RouteIcon, FileText, Truck, ArrowLeftRight,
   Brain, ShieldCheck, Building2, Settings, Bell, ChevronLeft, ChevronRight,
@@ -123,7 +123,7 @@ function TopBar() {
   );
 }
 
-// ---------- Left Rail (64 → 232px on hover) ----------
+// ---------- Left Rail (fixed 232px sidebar) ----------
 
 function LeftRail() {
   const location = useLocation();
@@ -225,7 +225,7 @@ function LeftRail() {
           <Icon className="h-5 w-5" />
           {item.tealDot && <span className="absolute -right-0.5 -top-0.5 h-1.5 w-1.5 rounded-full bg-teal" />}
         </span>
-        <span className="whitespace-nowrap text-small opacity-0 transition-opacity duration-150 group-hover/rail:opacity-100">
+        <span className="whitespace-nowrap text-small">
           {item.label}
         </span>
         {item.badge !== undefined && (
@@ -249,7 +249,7 @@ function LeftRail() {
       {section.title && (
         <div
           aria-hidden
-          className="whitespace-nowrap px-3 text-[9px] uppercase tracking-widest text-text-3 opacity-0 transition-opacity duration-150 group-hover/rail:opacity-100"
+          className="whitespace-nowrap px-3 text-[9px] uppercase tracking-widest text-text-3"
         >
           {section.title}
         </div>
@@ -259,7 +259,7 @@ function LeftRail() {
   );
 
   return (
-    <nav className="group/rail fixed bottom-0 left-0 top-14 z-30 flex w-16 flex-col gap-1 overflow-y-auto overflow-x-hidden border-r border-line-hairline bg-surface-1 px-2 py-3 transition-all duration-200 ease-out-expo hover:w-[232px]">
+    <nav className="fixed bottom-0 left-0 top-14 z-30 flex w-[232px] flex-col gap-1 overflow-y-auto overflow-x-hidden border-r border-line-hairline bg-surface-1 px-2 py-3">
       {sections.map(renderSection)}
       <div className="mt-auto border-t border-line-hairline pt-2">
         {renderSection(adminSection, 0)}
@@ -318,14 +318,11 @@ function ConductorDock() {
       </div>
 
       <div className="flex-1 space-y-3 overflow-y-auto p-3">
-        {visible.map((m, i) => {
+        {visible.map((m) => {
           const action = m.actionId ? approvals.find((a) => a.id === m.actionId) : undefined;
           return (
             <motion.div
               key={m.id}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.08, duration: 0.3, ease: EASE }}
               className={cn(
                 'rounded-card border p-3',
                 m.resolved ? 'border-line-hairline bg-surface-1 opacity-50' : 'border-teal/20 bg-teal-dim/40',
@@ -402,7 +399,7 @@ function AutonomyChip() {
     <button
       onClick={() => navigate('/actions')}
       className={cn(
-        'fixed bottom-4 left-20 z-30 flex items-center gap-2 rounded-full border border-line-hairline bg-surface-1 px-3 py-1.5 text-caption shadow-modal transition-colors hover:border-line-strong',
+        'fixed bottom-4 left-[248px] z-30 flex items-center gap-2 rounded-full border border-line-hairline bg-surface-1 px-3 py-1.5 text-caption shadow-modal transition-colors hover:border-line-strong',
         pending.length > 0 && 'animate-breathe',
       )}
     >
@@ -435,12 +432,10 @@ function RoleBanner() {
 
 export default function Layout() {
   useTheme(); // re-render the whole shell (and all inline tint styles) on theme flip
-  const location = useLocation();
   const outlet = useOutlet();
   const setCommandBarOpen = useStore((s) => s.setCommandBarOpen);
   const commandBarOpen = useStore((s) => s.commandBarOpen);
   const dockOpen = useStore((s) => s.dockOpen);
-  const activeTenantId = useStore((s) => s.activeTenantId);
   const tick = useStore((s) => s.tick);
 
   useEffect(() => {
@@ -472,23 +467,13 @@ export default function Layout() {
 
       <main
         className={cn(
-          'fixed bottom-0 left-16 top-14 overflow-y-auto transition-[right] duration-300 ease-out-expo',
+          'fixed bottom-0 left-[232px] top-14 overflow-y-auto transition-[right] duration-300 ease-out-expo',
           dockOpen ? 'right-12 lg:right-80' : 'right-12',
         )}
       >
         <RoleBanner />
         <div className="mx-auto max-w-[1520px] px-6 py-6">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={`${location.pathname}-${activeTenantId}`}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 12 }}
-              transition={{ duration: 0.3, ease: EASE }}
-            >
-              {outlet}
-            </motion.div>
-          </AnimatePresence>
+          {outlet}
         </div>
       </main>
 

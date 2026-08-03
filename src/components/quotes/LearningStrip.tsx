@@ -3,8 +3,6 @@ import { Check, X } from 'lucide-react';
 import { useStore, useTenantFacts } from '@/store';
 import MemoryChip from '@/components/MemoryChip';
 
-const EASE = [0.16, 1, 0.3, 1] as [number, number, number, number];
-
 /**
  * Win/Loss learning strip (quotes.md §4): recent learnings from quotes.
  * Confirm raises confidence (store learning loop); Dismiss archives the fact.
@@ -30,13 +28,9 @@ export default function LearningStrip() {
     >
       <div className="mb-3 text-micro uppercase text-teal">Recent learnings from your quotes</div>
       <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-        {learnings.map((f, i) => (
+        {learnings.map((f) => (
           <motion.div
             key={f.id}
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.85 }}
-            transition={{ delay: i * 0.07, duration: 0.3, ease: EASE }}
             className="rounded-card border border-line-hairline bg-surface-1 p-3"
           >
             <div className="text-caption text-text-2">

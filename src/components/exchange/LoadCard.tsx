@@ -12,7 +12,6 @@ const EASE = [0.16, 1, 0.3, 1] as [number, number, number, number];
 
 export default function LoadCard({
   load,
-  index,
   dimmed,
   onBid,
   onDetails,
@@ -34,9 +33,7 @@ export default function LoadCard({
   return (
     <motion.div
       layout="position"
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.1 + index * 0.06, duration: 0.24, ease: EASE }}
+      transition={{ duration: 0.24, ease: EASE }}
       className={cn(
         'flex flex-col rounded-card border border-line-hairline bg-surface-1 p-5 transition-all duration-200 hover:border-line-strong',
         dimmed && 'opacity-60 saturate-[0.8]',

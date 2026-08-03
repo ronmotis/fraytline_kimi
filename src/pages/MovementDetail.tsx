@@ -140,34 +140,19 @@ const canAssign = useStore((s) => s.can('assign'));
               {movement.reference ? ` · REF ${movement.reference}` : ''}
             </div>
 
-            {/* display route — char-level reveal, 16ms/char */}
-            <h1 className="mt-1 font-display text-display text-text-1" aria-label={route}>
-              {route.split('').map((ch, i) => (
-                <motion.span
-                  key={i}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.016, duration: 0.24, ease: EASE }}
-                  className="inline-block whitespace-pre"
-                >
-                  {ch}
-                </motion.span>
-              ))}
-            </h1>
+            {/* display route */}
+            <h1 className="mt-1 font-display text-display text-text-1">{route}</h1>
 
-            {/* jurisdiction chips (stagger 50ms) — only when jurisdictions exist */}
+            {/* jurisdiction chips — only when jurisdictions exist */}
             {movement.flags.length > 1 && (
               <div className="mt-2 flex gap-1.5">
-                {movement.flags.map((f, i) => (
-                  <motion.span
+                {movement.flags.map((f) => (
+                  <span
                     key={f}
-                    initial={{ opacity: 0, y: 4 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.3 + i * 0.05, duration: 0.24, ease: EASE }}
                     className="rounded-chip border border-line-hairline bg-surface-1 px-2 py-0.5 font-mono text-[11px] text-text-2"
                   >
                     {f}
-                  </motion.span>
+                  </span>
                 ))}
               </div>
             )}
@@ -528,17 +513,14 @@ function SimpleOverview({
         {portal ? 'Your shipment' : 'Overview · core'}
       </div>
       <div className="space-y-2.5">
-        {rows.map((r, i) => (
-          <motion.div
+        {rows.map((r) => (
+          <div
             key={r.label}
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: i * 0.04, duration: 0.24, ease: EASE }}
             className="flex items-center justify-between gap-3 text-small"
           >
             <span className="text-text-3">{r.label}</span>
             <span className="text-text-1">{r.value}</span>
-          </motion.div>
+          </div>
         ))}
       </div>
     </div>

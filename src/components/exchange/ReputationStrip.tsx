@@ -61,13 +61,9 @@ export default function ReputationStrip() {
       </motion.h2>
 
       <div className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
-        {rep.stats.map((s, i) => (
+        {rep.stats.map((s) => (
           <motion.div
             key={s.label}
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.8 }}
-            transition={{ delay: i * 0.07, duration: 0.3, ease: EASE }}
             className="rounded-card border border-line-hairline bg-surface-1 p-5"
           >
             <div className="text-micro uppercase text-text-3">{s.label}</div>

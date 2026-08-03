@@ -143,9 +143,6 @@ export default function QuoteDrawer({
                   ].map((ev, i) => (
                     <motion.div
                       key={i}
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.2 + i * 0.06, duration: 0.3, ease: EASE }}
                       className="flex items-center gap-2.5 text-small"
                     >
                       <span className="flex h-6 w-6 items-center justify-center rounded-full border border-line-hairline bg-surface-2">

@@ -214,9 +214,6 @@ export default function CommandBar() {
                   return (
                     <motion.button
                       key={i}
-                      initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: i * 0.03, duration: 0.2 }}
                       onClick={item.run}
                       onMouseEnter={() => setSelected(i)}
                       className={cn(

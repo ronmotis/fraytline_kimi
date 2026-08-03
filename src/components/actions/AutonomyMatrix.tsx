@@ -7,8 +7,6 @@ import { useStore, useActiveTenant } from '@/store';
 import AutonomyDial from '@/components/AutonomyDial';
 import { cn } from '@/lib/utils';
 
-const EASE = [0.16, 1, 0.3, 1] as [number, number, number, number];
-
 interface Workflow {
   key: string;
   icon: LucideIcon;
@@ -84,15 +82,12 @@ export default function AutonomyMatrix() {
       </div>
 
       <div className="divide-y divide-line-hairline rounded-panel border border-line-hairline bg-surface-1">
-        {rows.map((w, i) => {
+        {rows.map((w) => {
           const Icon = w.icon;
           const stat = tenant.id === 'savannah' ? (SAVANNAH_STATS[w.key] ?? w.stat) : w.stat;
           return (
             <motion.div
               key={w.key}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 + i * 0.06, duration: 0.4, ease: EASE }}
               className="flex flex-wrap items-center gap-x-6 gap-y-3 px-5 py-4"
             >
               <div className="flex min-w-0 flex-1 items-center gap-3" style={{ minWidth: 260 }}>

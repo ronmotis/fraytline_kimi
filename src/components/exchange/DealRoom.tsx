@@ -150,12 +150,9 @@ export default function DealRoom({ load, onClose }: { load: ExchangeLoad; onClos
 
         {/* thread */}
         <div className="flex-1 space-y-3 overflow-y-auto p-5">
-          {thread.map((m, i) => (
+          {thread.map((m) => (
             <motion.div
               key={m.id}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.04, duration: 0.24, ease: EASE }}
               className={cn('flex', m.side === 'them' ? 'justify-start' : 'justify-end')}
             >
               <div

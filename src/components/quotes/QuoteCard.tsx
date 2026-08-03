@@ -13,7 +13,6 @@ import type { QuoteOverride } from './quoteUtils';
 export default function QuoteCard({
   quote,
   override,
-  index,
   convertedId,
   draggable,
   onOpen,
@@ -39,9 +38,7 @@ export default function QuoteCard({
   return (
     <motion.div
       layoutId={`quote-${quote.id}`}
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.15 + index * 0.06, duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
       drag={draggable}
       dragSnapToOrigin
       dragElastic={0.12}

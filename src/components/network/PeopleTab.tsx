@@ -11,8 +11,6 @@ import type { Column } from '@/components/DataTable';
 import { cn } from '@/lib/utils';
 import { PERSON_META } from './networkData';
 
-const EASE = [0.16, 1, 0.3, 1] as [number, number, number, number];
-
 const ROLE_CHIP: Record<string, string> = {
   Owner: 'border-ember/40 bg-ember-dim text-ember',
   Dispatcher: 'border-teal/40 bg-teal-dim text-teal',
@@ -103,14 +101,11 @@ export default function PeopleTab() {
         <h3 className="font-display text-h3 text-text-1">See Fraytline through their eyes</h3>
         <p className="mt-1 text-caption text-text-2">Same data, same routes — the lens changes.</p>
         <div className="mt-3 space-y-2.5">
-          {ROLE_CARDS.map((r, i) => {
+          {ROLE_CARDS.map((r) => {
             const isCurrent = role === r.role;
             return (
               <motion.div
                 key={r.role}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.1 + i * 0.06, duration: 0.24, ease: EASE }}
                 className={cn(
                   'flex items-center gap-3 rounded-card border p-3.5 transition-all duration-150',
                   isCurrent ? 'border-teal/40 bg-teal-dim' : 'border-line-hairline bg-surface-1 hover:border-line-strong',

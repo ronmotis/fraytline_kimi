@@ -41,9 +41,6 @@ export default function MovementSpine({ movement, className }: { movement: Movem
         {nodes.map((n, i) => (
           <motion.div
             key={i}
-            initial={{ opacity: 0, x: -8 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.15 + i * 0.06, duration: 0.3, ease: EASE }}
             className="relative flex items-baseline justify-between gap-3"
           >
             {n.kind === 'milestone' && (

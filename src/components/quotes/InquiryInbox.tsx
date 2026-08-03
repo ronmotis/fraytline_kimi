@@ -33,17 +33,15 @@ export default function InquiryInbox({ onQuoted }: { onQuoted: (q: Quote) => voi
       </div>
       <div className="flex gap-3 overflow-x-auto pb-1">
         <AnimatePresence initial={false}>
-          {open.map((inq, i) => {
+          {open.map((inq) => {
             const Icon = CHANNEL_ICON[inq.channel];
             const quoted = inq.status === 'quoted';
             return (
               <motion.div
                 layout
                 key={inq.id}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ delay: i * 0.05, duration: 0.3, ease: EASE }}
+                transition={{ duration: 0.3, ease: EASE }}
                 className="w-[280px] shrink-0 rounded-card border border-line-hairline bg-surface-1 p-3.5"
               >
                 <div className="flex items-center gap-2">

@@ -116,13 +116,11 @@ export default function AssignBoard({
               Everything is assigned. Convert a won quote and it lands here.
             </div>
           )}
-          {queue.map((m, i) => (
+          {queue.map((m) => (
             <motion.div
               key={m.id}
               layoutId={`queue-${m.id}`}
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 + i * 0.07, duration: 0.3, ease: EASE }}
+              transition={{ duration: 0.3, ease: EASE }}
               drag={canDrag}
               dragSnapToOrigin
               dragElastic={0.12}
@@ -238,7 +236,7 @@ export default function AssignBoard({
       <section className="xl:col-span-7">
         <div className="mb-2 text-micro uppercase text-text-3">Fleet · drop a movement on a truck</div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {fleet.map((v, i) => {
+          {fleet.map((v) => {
             const driver = driverOf(v);
             const isCompatible = compat?.[v.id];
             const dim = dragId && compat && !isCompatible;
@@ -249,14 +247,13 @@ export default function AssignBoard({
               <motion.div
                 key={v.id}
                 ref={(el) => { truckRefs.current[v.id] = el; }}
-                initial={{ opacity: 0, scale: 0.97 }}
                 animate={{
                   opacity: dim ? 0.7 : 1,
                   scale: hoverTruck === v.id ? 1.02 : 1,
                   x: activeVerdict?.phase === 'result' && activeVerdict.result && !activeVerdict.result.ok ? [0, -4, 4, -4, 4, 0] : 0,
                 }}
                 transition={{
-                  ...(hoverTruck === v.id ? SPRING : { delay: 0.5 + i * 0.05, duration: 0.3, ease: EASE }),
+                  ...(hoverTruck === v.id ? SPRING : { duration: 0.3, ease: EASE }),
                   x: { duration: 0.3 },
                 }}
                 className={cn(
@@ -304,7 +301,7 @@ export default function AssignBoard({
                     <motion.div
                       initial={{ width: 0 }}
                       animate={{ width: `${util * 100}%` }}
-                      transition={{ delay: 0.7 + i * 0.05, duration: 0.5, ease: EASE }}
+                      transition={{ duration: 0.5, ease: EASE }}
                       className="h-full rounded-full bg-teal"
                     />
                   </div>

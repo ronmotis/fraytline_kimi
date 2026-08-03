@@ -51,7 +51,7 @@ function ThinkingDots() {
           key={i}
           className="h-1 w-1 rounded-full bg-teal"
           animate={{ opacity: [0.25, 1, 0.25] }}
-          transition={{ duration: 0.6, repeat: Infinity, delay: i * 0.15 }}
+          transition={{ duration: 0.6, repeat: Infinity }}
         />
       ))}
     </span>
@@ -285,12 +285,9 @@ export default function QuoteComposer({
                           ? { label: `customer: ${parsed.customer}`, ok: parsed.customer !== parsed.customerRaw, suffix: parsed.customer !== parsed.customerRaw ? '✓' : undefined }
                           : null,
                         parsed.day ? { label: `pickup: ${pickupLabel}`, ok: true } : null,
-                      ].filter(Boolean).map((chip, i) => (
+                      ].filter(Boolean).map((chip) => (
                         <motion.span
                           key={(chip as { label: string }).label}
-                          initial={{ scale: 0.9, opacity: 0 }}
-                          animate={{ scale: 1, opacity: 1 }}
-                          transition={{ ...PANEL_SPRING, delay: i * 0.06 }}
                           className={cn(
                             'inline-flex items-center gap-1.5 rounded-chip border px-2 py-1 text-caption',
                             (chip as { ok: boolean }).ok

@@ -30,9 +30,6 @@ export default function TenantExhibit() {
           return (
             <div key={t.id} className="flex flex-1 flex-col items-stretch gap-4 md:flex-row md:items-center">
               <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.16 + i * 0.08, duration: 0.3, ease: EASE }}
                 className={cn(
                   'flex-1 rounded-card border p-5 transition-colors',
                   isActive ? 'border-teal/40 bg-teal-dim' : 'border-line-hairline bg-surface-2',

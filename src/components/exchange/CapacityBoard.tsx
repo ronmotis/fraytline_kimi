@@ -124,16 +124,14 @@ export default function CapacityBoard() {
           Auto-detected empty legs
         </div>
         <AnimatePresence>
-          {detections.map((d, i) => {
+          {detections.map((d) => {
             const isPosted = posted.includes(d.id) || listings.some((l) => l.vehiclePlate === d.vehiclePlate && l.from === d.from && l.to === d.to);
             return (
               <motion.div
                 key={d.id}
                 layout="position"
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, height: 0, marginBottom: 0, overflow: 'hidden' }}
-                transition={{ delay: i * 0.08, duration: 0.3, ease: EASE }}
+                transition={{ duration: 0.3, ease: EASE }}
                 className="living-border rounded-card border border-line-hairline bg-surface-1 p-5"
               >
                 <div className="flex items-start justify-between gap-3">
@@ -195,16 +193,14 @@ export default function CapacityBoard() {
       <div className="space-y-4">
         <div className="text-micro uppercase text-text-3">Posted listings</div>
         <AnimatePresence>
-          {listings.map((cap, i) => {
+          {listings.map((cap) => {
             const bids = bidsFor(cap);
             const acceptedBid = bids.find((b) => b.id === accepted[cap.id]);
             return (
               <motion.div
                 key={cap.id}
                 layout="position"
-                initial={{ opacity: 0, y: 16, scale: 0.98 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ delay: i * 0.06, duration: 0.3, ease: EASE }}
+                transition={{ duration: 0.3, ease: EASE }}
                 className="rounded-card border border-line-hairline bg-surface-1 p-5"
               >
                 <div className="flex items-center justify-between gap-3">

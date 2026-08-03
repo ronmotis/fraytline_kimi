@@ -21,7 +21,6 @@ const SOURCE_META: Record<FactSource, { icon: typeof User; label: string; cls: s
 /** Fact stream card (memory.md §3): confidence, source, evidence, Confirm / Correct / Forget. */
 export default function FactCard({
   fact,
-  index,
   highlight,
   onTeach,
 }: {
@@ -83,7 +82,6 @@ export default function FactCard({
     <motion.div
       layout="position"
       id={`fact-${fact.id}`}
-      initial={{ opacity: 0, y: 12 }}
       animate={{
         opacity: forgetting ? 0.4 : 1,
         y: 0,
@@ -98,7 +96,6 @@ export default function FactCard({
       transition={{
         duration: 0.3,
         ease: EASE,
-        delay: index * 0.05,
         backgroundColor: { duration: 0.9, delay: 0 },
         boxShadow: { duration: 1.6, delay: 0 },
         layout: { duration: 0.24 },

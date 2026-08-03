@@ -16,10 +16,10 @@ const FLEET = ['1–5', '6–20', '21–50', '50+'];
 
 const cardVariants = {
   hidden: { opacity: 0, y: 24 },
-  show: (i: number) => ({
+  show: () => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.4, ease: EASE_OUT_EXPO, delay: i * 0.09 },
+    transition: { duration: 0.4, ease: EASE_OUT_EXPO },
   }),
 };
 

@@ -83,16 +83,13 @@ export default function FleetTab() {
 
       {/* truck cards */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {fleet.map((u, i) => {
+        {fleet.map((u) => {
           const meta = UNIT_META[u.id] ?? { util: 50, km: '—' };
           const driver = driverOf(u);
           const st = STATUS[u.status];
           return (
             <motion.button
               key={u.id}
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.06, duration: 0.24, ease: EASE }}
               onClick={() => setSelected(u)}
               className="rounded-card border border-line-hairline bg-surface-1 p-5 text-left transition-colors duration-150 hover:border-line-strong"
             >
@@ -142,7 +139,7 @@ export default function FleetTab() {
                   <motion.div
                     initial={{ scaleX: 0 }}
                     animate={{ scaleX: meta.util / 100 }}
-                    transition={{ delay: 0.3 + i * 0.08, duration: 0.5, ease: EASE }}
+                    transition={{ duration: 0.5, ease: EASE }}
                     className={cn('h-full origin-left rounded-full', meta.util >= 60 ? 'bg-teal' : 'bg-warn')}
                   />
                 </div>

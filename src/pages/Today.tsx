@@ -45,14 +45,11 @@ const STAT_ACCENT: Record<NonNullable<Stat['delta']>['tone'] | 'none', string> =
   ok: 'bg-ok', danger: 'bg-danger', warn: 'bg-warn', teal: 'bg-teal', none: 'bg-line-strong',
 };
 
-function StatTile({ stat, index }: { stat: Stat; index: number }) {
+function StatTile({ stat }: { stat: Stat; index: number }) {
   const navigate = useNavigate();
   const tone = stat.delta?.tone ?? 'none';
   return (
-    <motion.button
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.3 + index * 0.08, duration: 0.4, ease: EASE }}
+    <button
       onClick={() => stat.to && navigate(stat.to)}
       className="group relative overflow-hidden rounded-card border border-line-strong bg-surface-2/70 p-5 text-left shadow-card transition-all duration-150 hover:-translate-y-0.5 hover:border-ember/40"
     >
@@ -62,12 +59,7 @@ function StatTile({ stat, index }: { stat: Stat; index: number }) {
       <div className={cn('mt-2 font-mono text-[30px] font-semibold leading-none tracking-tight', stat.delta?.tone === 'danger' ? 'text-danger' : 'text-text-1')}>
         <Tick value={stat.value} format={stat.format} />
       </div>
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.8 }}
-        className="mt-2.5 flex items-center gap-2"
-      >
+      <div className="mt-2.5 flex items-center gap-2">
         {stat.delta && (
           <span
             className={cn(
@@ -82,8 +74,8 @@ function StatTile({ stat, index }: { stat: Stat; index: number }) {
           </span>
         )}
         {stat.factId && <MemoryChip factId={stat.factId} />}
-      </motion.div>
-    </motion.button>
+      </div>
+    </button>
   );
 }
 
@@ -323,15 +315,10 @@ export default function Today() {
   }, [movements]);
   const drawerM = movements.find((m) => m.id === drawerMovement);
 
-  const section = (i: number, children: React.ReactNode, extraDelay = 0, className?: string) => (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: i * 0.09 + extraDelay, duration: 0.4, ease: EASE }}
-    >
+  const section = (children: React.ReactNode, className?: string) => (
+    <div className={className}>
       {children}
-    </motion.div>
+    </div>
   );
 
   const isDispatcher = role === 'Dispatcher';
@@ -340,21 +327,11 @@ export default function Today() {
   return (
     <div className="space-y-6">
       {/* Section 1 — Header */}
-      {section(0, (
+      {section((
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 className="font-display text-h1 text-text-1">
-              {`${greeting}, ${ownerFirst}`.split(' ').map((w, i) => (
-                <motion.span
-                  key={i}
-                  className="inline-block"
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.012 + 0.05, duration: 0.3, ease: EASE }}
-                >
-                  {w}&nbsp;
-                </motion.span>
-              ))}
+              {greeting}, {ownerFirst}
             </h1>
             <p className="mt-1 text-body text-text-2">
               Tuesday, 14 May · {tenant.name} · {tenant.branch}
@@ -364,7 +341,7 @@ export default function Today() {
       ))}
 
       {/* Section 2 — Brief Card */}
-      {section(1, (
+      {section((
         <BriefCard
           tokens={briefTokens}
           actions={briefActions}
@@ -374,7 +351,7 @@ export default function Today() {
       ))}
 
       {/* Section 3 — KPI strip (replaces the old header chips; no sparklines) */}
-      {section(2, (
+      {section((
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
           {stats.map((s, i) => <StatTile key={s.label} stat={s} index={i} />)}
         </div>
@@ -382,7 +359,7 @@ export default function Today() {
 
       {/* Sections 4 + 5 — Live ops map & needs attention */}
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
-        {section(3, (
+        {section((
           <div>
             <div className="mb-3 flex items-center gap-3">
               <h2 className="font-display text-h2 text-text-1">Operations map</h2>
@@ -411,9 +388,9 @@ export default function Today() {
               onRouteClick={(r) => r.movementId && setDrawerMovement(r.movementId)}
             />
           </div>
-        ), 0.2, 'xl:col-span-7')}
+        ), 'xl:col-span-7')}
 
-        {section(4, (
+        {section((
           <div className="h-full rounded-panel border border-line-hairline bg-surface-1 p-5">
             <div className="mb-4 flex items-center gap-3">
               <h2 className="font-display text-h2 text-text-1">Needs attention</h2>
@@ -432,14 +409,12 @@ export default function Today() {
             </div>
             <div className="space-y-1.5" key={sortMode} id="attention-queue">
               <AnimatePresence initial={false}>
-                {visibleItems.map((item, i) => (
+                {visibleItems.map((item) => (
                   <motion.div
                     layout
                     key={item.id}
-                    initial={{ opacity: 0, x: -12 }}
-                    animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, height: 0, marginBottom: 0 }}
-                    transition={{ delay: i * 0.05, duration: 0.3, ease: EASE, layout: { type: 'spring', stiffness: 220, damping: 26 } }}
+                    transition={{ duration: 0.3, ease: EASE, layout: { type: 'spring', stiffness: 220, damping: 26 } }}
                     className="flex items-center gap-3 overflow-hidden rounded-card border border-line-hairline bg-surface-2/50 px-3 py-2.5"
                   >
                     <span className={cn('h-1.5 w-1.5 shrink-0 rounded-full', SEV_DOT[item.severity], ['danger', 'warn'].includes(item.severity) && 'animate-pulse-dot')} />
@@ -469,11 +444,11 @@ export default function Today() {
               )}
             </div>
           </div>
-        ), 0, 'xl:col-span-5')}
+        ), 'xl:col-span-5')}
       </div>
 
       {/* Section 6 — Today's movements as a kanban board, below the map */}
-      {section(5, (
+      {section((
         <div>
           <div className="mb-3 flex items-center justify-between">
             <h2 className="font-display text-h2 text-text-1">Today’s movements</h2>
@@ -482,23 +457,17 @@ export default function Today() {
             </button>
           </div>
           <div className="flex gap-4 overflow-x-auto pb-2">
-            {kanbanColumns.map((col, ci) => (
+            {kanbanColumns.map((col) => (
               <div key={col.status} className="w-[280px] shrink-0">
                 <div className="mb-2 flex items-center gap-2 px-1">
                   <span className="text-micro uppercase tracking-wide text-text-3">{col.status}</span>
                   <span className="rounded-full bg-surface-3 px-2 py-0.5 font-mono text-[10px] text-text-2">{col.items.length}</span>
                 </div>
                 <div className="space-y-3">
-                  {col.items.map((m, i) => (
-                    <motion.div
-                      key={m.id}
-                      initial={{ opacity: 0, y: 16 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.5 + (ci + i) * 0.06, duration: 0.4, ease: EASE }}
-                      className="h-[152px]"
-                    >
+                  {col.items.map((m) => (
+                    <div key={m.id} className="h-[152px]">
                       <MovementCard movement={m} className="h-full overflow-hidden" />
-                    </motion.div>
+                    </div>
                   ))}
                 </div>
               </div>

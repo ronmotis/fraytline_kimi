@@ -4,8 +4,6 @@ import type { LucideIcon } from 'lucide-react';
 import MemoryChip from './MemoryChip';
 import { cn } from '@/lib/utils';
 
-const EASE = [0.16, 1, 0.3, 1] as [number, number, number, number];
-
 /** Narrative token: plain words, a strong span, or an inline memory citation. */
 export type BriefToken =
   | { w: string }        // word(s)
@@ -27,7 +25,7 @@ function ThinkingDots() {
           key={i}
           className="h-1 w-1 rounded-full bg-teal"
           animate={{ opacity: [0.25, 1, 0.25] }}
-          transition={{ duration: 0.6, repeat: Infinity, delay: i * 0.15 }}
+          transition={{ duration: 0.6, repeat: Infinity }}
         />
       ))}
     </span>
@@ -108,14 +106,11 @@ export default function BriefCard({
 
         {narrativeDone && !calm && actions.length > 0 && (
           <div className="mt-4 flex flex-wrap gap-2">
-            {actions.map((a, i) => {
+            {actions.map((a) => {
               const Icon = a.icon;
               return (
                 <motion.button
                   key={a.label}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.07, duration: 0.3, ease: EASE }}
                   onClick={a.onClick}
                   className={cn(
                     'flex items-center gap-1.5 rounded-chip px-3 py-1.5 text-small font-medium transition-colors',

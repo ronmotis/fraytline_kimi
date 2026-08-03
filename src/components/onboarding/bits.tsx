@@ -97,7 +97,7 @@ export function WordReveal({
   );
 }
 
-/** Thinking — three 4px teal dots, sequential opacity pulse (600ms loop, 150ms offset). */
+/** Thinking — three 4px teal dots, opacity pulse (600ms loop). */
 export function ThinkingDots({ className }: { className?: string }) {
   return (
     <span className={cn('inline-flex items-center gap-1', className)} aria-label="Thinking">
@@ -106,7 +106,7 @@ export function ThinkingDots({ className }: { className?: string }) {
           key={i}
           className="h-1 w-1 rounded-full bg-teal"
           animate={{ opacity: [0.2, 1, 0.2] }}
-          transition={{ duration: 0.6, repeat: Infinity, delay: i * 0.15, ease: 'easeInOut' }}
+          transition={{ duration: 0.6, repeat: Infinity, ease: 'easeInOut' }}
         />
       ))}
     </span>

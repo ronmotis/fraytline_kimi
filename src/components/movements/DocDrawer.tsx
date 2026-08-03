@@ -116,12 +116,9 @@ export default function DocDrawer({
                   Checklist · {movement.docs.filter((d) => d.status === 'verified').length}/{movement.docs.length} verified
                 </div>
                 <div className="space-y-1.5">
-                  {movement.docs.map((d, i) => (
+                  {movement.docs.map((d) => (
                     <motion.div
                       key={d.id}
-                      initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: i * 0.05, duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
                       onClick={() => setSelectedId(d.id)}
                       role="button"
                       tabIndex={0}

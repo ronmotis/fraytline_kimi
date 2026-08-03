@@ -68,15 +68,12 @@ export default function DataTable<T>({
           </tr>
         </thead>
         <tbody>
-          {sorted.map((row, i) => {
+          {sorted.map((row) => {
             const key = rowKey(row);
             const selected = selectedKey === key;
             return (
               <motion.tr
                 key={key}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.04, duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
                 onClick={() => onRowClick?.(row)}
                 className={cn(
                   'h-11 border-t border-line-hairline transition-colors duration-150',

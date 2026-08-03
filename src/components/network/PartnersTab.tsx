@@ -9,7 +9,6 @@ import MemoryChip from '@/components/MemoryChip';
 import { cn } from '@/lib/utils';
 
 const EASE = [0.16, 1, 0.3, 1] as [number, number, number, number];
-const SPRING = { type: 'spring', stiffness: 380, damping: 30 } as const;
 
 interface Partner {
   id: string;
@@ -91,12 +90,9 @@ export default function PartnersTab() {
       </motion.div>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {partners.map((p, i) => (
+        {partners.map((p) => (
           <motion.div
             key={p.id}
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: i * 0.07, duration: 0.3, ease: EASE }}
             className="flex flex-col rounded-card border border-line-hairline bg-surface-1 p-5 transition-colors hover:border-line-strong"
           >
             <div className="flex items-start justify-between gap-3">
@@ -133,16 +129,13 @@ export default function PartnersTab() {
             </div>
 
             <div className="mt-3 flex flex-wrap gap-1.5">
-              {p.lanes.map((l, j) => (
-                <motion.span
+              {p.lanes.map((l) => (
+                <span
                   key={l}
-                  initial={{ scale: 0.9, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  transition={{ delay: 0.3 + i * 0.07 + j * 0.04, ...SPRING }}
                   className="rounded-chip border border-line-hairline bg-surface-2 px-2 py-0.5 font-mono text-caption text-text-2"
                 >
                   {l}
-                </motion.span>
+                </span>
               ))}
             </div>
 
